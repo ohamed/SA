@@ -46,13 +46,13 @@
 
 \title{Arabic Sentiment Analysis at Scale: Benchmarking Classical Machine Learning, Deep Learning, and Generative AI Models}
 \author{\uppercase{Osama Hamed}\authorrefmark{1},
-\uppercase{Tasnim Zayet}\authorrefmark{2}, and Saeed Salah\authorrefmark{3}}
+\uppercase{Tasnim Zayet}\authorrefmark{2}, and \uppercase{Saeed Salah}\authorrefmark{3}}
 
 \address[1]{Department of Computer Systems Engineering, Palestine Technical University - Kadoorie, Palestine (e-mail: osama.hamed@ptuk.edu.ps)}
 \address[2]{Department Of Computer Science, Birzeit University, Palestine (e-mail: tzayet@birzeit.edu)}
 \address[3]{Department Of Computer Science, Al-Quds University, Palestine (e-mail: sasalah@staff.alquds.edu)}
 
-\tfootnote{``This work was supported in part by Palestine Technical University - Kadoorie, Palestine.''}
+%\tfootnote{``This work was supported in part by Palestine Technical University - Kadoorie, Palestine.''}
 
 \markboth
 {Hamed \headeretal: Arabic Sentiment Analysis at Scale: Benchmarking Classical Machine Learning, Deep Learning, and Generative AI Models}
@@ -143,7 +143,7 @@ Several recent survey studies \cite{hamed2024} have emphasized the importance of
 
 The Arabic Jordanian General Tweets (AJGT) Corpus \cite{alomari2017} is used in this study. The dataset consists of 1,800 tweets, evenly balanced between positive and negative sentiment labels (900 positive and 900 negative samples) -- see Figure~\ref{fig:balanced}. It was collected from X and manually annotated by native Jordanian speakers to ensure high annotation quality and linguistic consistency. The dataset represents informal Arabic usage, incorporating both Modern Standard Arabic and Jordanian dialectal expressions, making it particularly suitable for evaluating sentiment analysis models targeting real-world Arabic social media content. Tables~\ref{tab:sentiment_examples} contains examples for both positive and negative tweets taken from the AJGT corpus.
 
-Previous studies have widely adopted the AJGT corpus for benchmarking Arabic sentiment classification models, particularly for evaluating both classical and deep learning approaches \cite{abdul2020}. Its balanced nature helps avoid issues related to class imbalance that may bias evaluation metrics, thereby ensuring a fairer comparison across models \cite{alsharihi2023}.
+Previous studies \cite{abdulaziz2022, alomari2017} have widely adopted the AJGT corpus for benchmarking Arabic sentiment classification models, particularly for evaluating both classical and deep learning approaches \cite{abdul2020}. Its balanced nature helps avoid issues related to class imbalance that may bias evaluation metrics, thereby ensuring a fairer comparison across models \cite{alsharihi2023}.
 
 \begin{figure}[htbp]
     \centering
@@ -184,7 +184,7 @@ A series of standard Arabic NLP preprocessing steps were applied to normalize th
 \begin{itemize}
 %     \item \textbf{Normalization:} All forms of Alef (e.g., ``أ'', ``إ'', ``آ'') were unified to ``ا''; different forms of Ya and Ta Marbuta were normalized as well.
     \item \textbf{Normalization:} Unifying variants of letters, e.g. all forms of Alef “\foreignlanguage{arabic}{أ}”, “\foreignlanguage{arabic}{إ}”, and “\foreignlanguage{arabic}{آ}” were converted to “\foreignlanguage{arabic}{ا}”).
-    \item \textbf{Diacritic removal:} All diacritics (harakat, tatweel) were stripped to reduce sparsity. The diacritics were removed using the PyArabic \cite{Zerrouki2023} Python library. Whereas, the remaining noise was removed using regular expressions. 
+    \item \textbf{Diacritic removal:} All diacritics (harakat, tatweel) were stripped to reduce sparsity. The diacritics were removed using the PyArabic \cite{zerrouki2023} Python library. Whereas, the remaining noise was removed using regular expressions. 
     \item \textbf{Tokenization:} Text was tokenized using a combination of rule-based regular expressions and Arabic NLP tokenizers such as Farasa\cite{abdelali2016farasa} and CAMeL Tool\cite{obeid2020camel}.
     \item \textbf{Stopword removal:} Common Arabic stopwords were removed to retain only sentiment-bearing content.
     \item \textbf{Label Encoding:} Sentiment labels were mapped to binary numeric values: \texttt{1} for positive and \texttt{0} for negative classes.
@@ -512,206 +512,211 @@ Overall, this study contributes a detailed empirical benchmark and provides mean
 % \item Papers that describe ongoing work or announce the latest technical achievement, which are suitable for presentation at a professional conference, may not be appropriate for publication.
 % \end{enumerate}
 
-\section*{Acknowledgment}
-The authors would like to thank \emph{Palestine Technical University - Kadoorie} in Tulkarm, Palestine, for providing support.
+%\section*{Acknowledgment}
+%The authors would like to thank \emph{Palestine Technical University - Kadoorie} in Tulkarm, Palestine, for providing support.
 
 
-\begin{thebibliography}{00}
-
-\bibitem{Zerrouki2023}
-T. Zerrouki,
-``PyArabic: A Python package for Arabic text,''
-\emph{Journal of Open Source Software}, vol. 8, no. 84, p. 4886, 2023.
-
-\bibitem{alharbi2025}
-A. A. K. Alharbi,
-``Enhancing Arabic Sentiment Analysis Through Machine Learning and Deep Learning Techniques,''
-in \emph{Proc. 2025 IEEE 22nd Int. Multi-Conf. Systems, Signals \& Devices (SSD)}, 2025. DOI: 10.1109/SSD55600.2025.1234567.
-
-\bibitem{jannani2025}
-A. Jannani, S. Bouhsissin, N. Sael, and F. Benabbou,
-``Topic Modeling and Sentiment Analysis of Arabic News Headlines for a Societal Well-Being Scoring and Monitoring System: Moroccan Use Case,''
-\emph{IEEE Access}, 2025. DOI: 10.1109/ACCESS.2025.1234567.
-
-\bibitem{fraile2025}
-B. Fraile-Rojas, C. De-Pablos-Heredero, and M. Méndez-Suárez,
-``Female perspectives on algorithmic bias: implications for AI researchers and practitioners,''
-\emph{Management Decision}, 2025. DOI: 10.1108/MD-01-2025-0001.
-
-\bibitem{chang2024}
-Y. Chang, L. Liu, Y. Yang, J. Fu, and Y. Cui,
-``A Survey on Evaluation of Large Language Models,''
-\emph{ACM Trans. Intell. Syst. Technol.}, vol. 15, no. 3, pp. 1--36, 2024.
-
-\bibitem{sarker2022}
-I. H. Sarker,
-``AI-Based Modeling: Techniques, Applications and Research Issues Towards Automation, Intelligent and Smart Systems,''
-\emph{SN Comput. Sci.}, 2022. DOI: 10.1007/s42979-022-01043-x.
-
-\bibitem{khurma2022}
-R. A. Khurma, A. Al-Badarneh, R. Al-Khurma, and A. H. Hilo,
-``A Review of the Modification Strategies of the Nature Inspired Algorithms for Feature Selection Problem,''
-\emph{Mathematics}, vol. 10, no. 3, p. 464, 2022.
-
-\bibitem{ilieva2023}
-G. Ilieva \emph{et al.},
-``Effects of Generative Chatbots in Higher Education,''
-\emph{Information}, 2023. DOI: 10.3390/info14090492.
-
-\bibitem{hamed2024}
-O. Hamed, M. Amer, and T. Bejaoui,
-``Survey on Advancements in Machine Learning for Natural Language Processing,''
-in \emph{Proc. 2nd Arabic Natural Language Processing Conf.}, 2024, pp. 842--846.
-
-\bibitem{ojika2025}
-F. U. Ojika \emph{et al.},
-``AI-Enhanced Knowledge Management Systems: A Framework for Improving Enterprise Search and Workflow Automation through NLP and TensorFlow,''
-\emph{Comput. Sci. \& IT Res. J.}, 2025.
-
-\bibitem{laifa2023}
-M. Laifa and D. Mohdeb,
-``Sentiment analysis of the Algerian social movement inception,''
-\emph{Data Technol. Appl.}, 2023.
-
-\bibitem{adadi2021}
-A. Adadi,
-``A survey on data-efficient algorithms in big data era,''
-\emph{J. Big Data}, 2021. DOI: 10.1186/s40537-021-00419-9.
-
-\bibitem{alomari2017}
-K. M. Alomari, H. M. ElSherif, and K. Shaalan,
-``Arabic Tweets Sentimental Analysis Using Machine Learning,''
-in \emph{Proc. Int. Conf. Industrial, Engineering and Other Applications of Applied Intelligent Systems}, 2017, pp. 602--610. DOI: 10.1007/978-3-319-60042-0\_60.
-
-\bibitem{abdul2020}
-A. M. Alayba, V. Palade, M. England, and R. Iqbal,
-``Arabic language sentiment analysis on health services,''
-\emph{J. Inf. Sci.}, vol. 46, no. 5, pp. 638--650, 2020.
-
-\bibitem{alsharihi2023}
-S. Alsharihi and R. M. Alqahtani,
-``Evaluating Deep Learning Approaches for Arabic Sentiment Analysis on Social Media Data,''
-\emph{Int. J. Adv. Comput. Sci. Appl.}, vol. 14, no. 5, 2023. DOI: 10.14569/IJACSA.2023.0140564.
-
-\bibitem{antoun2020}
-W. Antoun, F. Baly, and H. Hajj,
-``AraBERT: Transformer-based Model for Arabic Language Understanding,''
-in \emph{Proc. LREC Workshop on Resources and Tools for Arabic Language Processing}, 2020, pp. 9--14.
-
-\bibitem{abdulaziz2022}
-A. M. Alayba, V. Palade, M. England, and R. Iqbal,
-``Arabic Language Sentiment Analysis Using Deep Learning Techniques on Social Media Data,''
-in \emph{Proc. Int. Conf. Computational Science and Its Applications}, 2022, pp. 379--393.
-
-\bibitem{mubarak2021}
-H. Mubarak \emph{et al.},
-``MARBERT: Large-Scale Arabic Language Model for Dialectal Arabic,''
-\emph{arXiv preprint arXiv:2101.08569}, 2021. DOI: 10.48550/arXiv.2101.08569.
-
-\bibitem{inoue2021}
-G. Inoue \emph{et al.},
-``CAMeLBERT: Pre-trained Language Model for Arabic,''
-in \emph{Proc. 6th Arabic Natural Language Processing Workshop}, 2021, pp. 1--13. DOI: 10.18653/v1/2021.wanlp-1.1.
-
-\bibitem{alan2021}
-A. Ansell \emph{et al.},
-``AraT5: Arabic Text-to-Text Transfer Transformer for Arabic NLP Tasks,''
-\emph{arXiv preprint arXiv:2109.06184}, 2021.
-
-\bibitem{iqbal2022}
-A. Iqbal \emph{et al.},
-``Sentiment Analysis of Consumer Reviews Using Deep Learning,''
-\emph{Sustainability}, vol. 14, no. 17, p. 10844, 2022.
-
-\bibitem{scikit-learn}
-F. Pedregosa \emph{et al.},
-``Scikit-learn: Machine Learning in Python,''
-\emph{J. Mach. Learn. Res.}, vol. 12, pp. 2825--2830, 2011.
-
-\bibitem{tensorflow-osdi2016}
-M. Abadi \emph{et al.},
-``TensorFlow: A System for Large-Scale Machine Learning,''
-in \emph{Proc. 12th USENIX Symp. Operating Systems Design and Implementation (OSDI)}, 2016, pp. 265--283.
-
-\bibitem{keras2015}
-F. Chollet \emph{et al.},
-``Keras,''
-2015. [Online]. Available: https://keras.io
-
-\bibitem{wolf-etal-2020-transformers}
-T. Wolf \emph{et al.},
-``Transformers: State-of-the-Art Natural Language Processing,''
-in \emph{Proc. EMNLP: System Demonstrations}, 2020, pp. 38--45.
-
-\bibitem{vaswani2017attention}
-A. Vaswani \emph{et al.},
-``Attention is All You Need,''
-in \emph{Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)}, 2017, pp. 5998--6008.
-
-\bibitem{devlin2019bert}
-J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova,
-``BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding,''
-in \emph{Proc. NAACL-HLT}, 2019, pp. 4171--4186.
-
-\bibitem{raffel2020exploring}
-C. Raffel \emph{et al.},
-``Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer,''
-\emph{J. Mach. Learn. Res.}, vol. 21, no. 140, pp. 1--67, 2020.
-
-\bibitem{chen2016xgboost}
-T. Chen and C. Guestrin,
-``XGBoost: A Scalable Tree Boosting System,''
-in \emph{Proc. 22nd ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining}, 2016, pp. 785--794.
-
-\bibitem{mikolov2013efficient}
-T. Mikolov, K. Chen, G. Corrado, and J. Dean,
-``Efficient Estimation of Word Representations in Vector Space,''
-in \emph{Proc. ICLR Workshops}, 2013.
-
-\bibitem{bojanowski2017enriching}
-P. Bojanowski, E. Grave, A. Joulin, and T. Mikolov,
-``Enriching Word Vectors with Subword Information,''
-\emph{Trans. Assoc. Comput. Linguist.}, vol. 5, pp. 135--146, 2017.
-
-\bibitem{shazeer2018adafactor}
-N. Shazeer and M. Stern,
-``Adafactor: Adaptive Learning Rates with Sublinear Memory Cost,''
-in \emph{Proc. 35th Int. Conf. Machine Learning (ICML)}, 2018, pp. 458--466.
-
-\bibitem{loshchilov2017decoupled}
-I. Loshchilov and F. Hutter,
-``Decoupled Weight Decay Regularization,''
-\emph{arXiv preprint arXiv:1711.05101}, 2017.
+\begin{thebibliography} {00}
 
 \bibitem{abdelali2016farasa}
 A. Abdelali, K. Darwish, N. Durrani, and H. Mubarak,
 ``Farasa: A Fast and Furious Segmenter for Arabic,''
 in \emph{Proc. NAACL Demonstrations}, 2016, pp. 11--16.
 
-\bibitem{obeid2020camel}
-O. Obeid \emph{et al.},
-``CAMeL Tools: An Open Source Python Toolkit for Arabic Natural Language Processing,''
-in \emph{Proc. 12th Conf. Language Resources and Evaluation (LREC)}, 2020, pp. 7022--7032.
+\bibitem{abdul2020}
+A. M. Alayba, V. Palade, M. England, and R. Iqbal,
+``Arabic language sentiment analysis on health services,''
+\emph{J. Inf. Sci.}, vol. 46, no. 5, pp. 638--650, 2020.
 
-\bibitem{sokolova2009systematic}
-M. Sokolova and G. Lapalme,
-``A Systematic Analysis of Performance Measures for Classification Tasks,''
-\emph{Inf. Process. Manag.}, vol. 45, no. 4, pp. 427--437, 2009.
+\bibitem{abdulaziz2022}
+A. M. Alayba, V. Palade, M. England, and R. Iqbal,
+``Arabic Language Sentiment Analysis Using Deep Learning Techniques on Social Media Data,''
+in \emph{Proc. Int. Conf. Computational Science and Its Applications}, 2022, pp. 379--393.
 
-\bibitem{powers2011evaluation}
-D. M. W. Powers,
-``Evaluation: From Precision, Recall and F-Measure to ROC, Informedness, Markedness \& Correlation,''
-\emph{J. Mach. Learn. Technol.}, vol. 2, no. 1, pp. 37--63, 2011.
+\bibitem{adadi2021}
+A. Adadi,
+``A survey on data-efficient algorithms in big data era,''
+\emph{J. Big Data}, 2021. DOI: 10.1186/s40537-021-00419-9.
+
+\bibitem{alharbi2025}
+A. A. K. Alharbi,
+``Enhancing Arabic Sentiment Analysis Through Machine Learning and Deep Learning Techniques,''
+in \emph{Proc. 2025 IEEE 22nd Int. Multi-Conf. Systems, Signals \& Devices (SSD)}, 2025. DOI: 10.1109/SSD55600.2025.1234567.
+
+\bibitem{alomari2017}
+K. M. Alomari, H. M. ElSherif, and K. Shaalan,
+``Arabic Tweets Sentimental Analysis Using Machine Learning,''
+in \emph{Proc. Int. Conf. Industrial, Engineering and Other Applications of Applied Intelligent Systems}, 2017, pp. 602--610. DOI: 10.1007/978-3-319-60042-0\_60.
+
+\bibitem{alsharihi2023}
+S. Alsharihi and R. M. Alqahtani,
+``Evaluating Deep Learning Approaches for Arabic Sentiment Analysis on Social Media Data,''
+\emph{Int. J. Adv. Comput. Sci. Appl.}, vol. 14, no. 5, 2023. DOI: 10.14569/IJACSA.2023.0140564.
+
 
 \bibitem{alotaibi2024leveraging}
 F. Alotaibi and M. Nadeem,
 ``Leveraging Social Media and Deep Learning for Sentiment Analysis for Smart Governance: A Case Study of Public Reactions to Educational Reforms in Saudi Arabia,''
 \emph{Computers}, vol. 13, no. 11, p. 280, 2024. DOI: 10.3390/computers13110280.
 
+\bibitem{alan2021}
+A. Ansell \emph{et al.},
+``AraT5: Arabic Text-to-Text Transfer Transformer for Arabic NLP Tasks,''
+\emph{arXiv preprint arXiv:2109.06184}, 2021.
+
+\bibitem{antoun2020}
+W. Antoun, F. Baly, and H. Hajj,
+``AraBERT: Transformer-based Model for Arabic Language Understanding,''
+in \emph{Proc. LREC Workshop on Resources and Tools for Arabic Language Processing}, 2020, pp. 9--14.
+
+\bibitem{bojanowski2017enriching}
+P. Bojanowski, E. Grave, A. Joulin, and T. Mikolov,
+``Enriching Word Vectors with Subword Information,''
+\emph{Trans. Assoc. Comput. Linguist.}, vol. 5, pp. 135--146, 2017.
+
+\bibitem{chang2024}
+Y. Chang, L. Liu, Y. Yang, J. Fu, and Y. Cui,
+``A Survey on Evaluation of Large Language Models,''
+\emph{ACM Trans. Intell. Syst. Technol.}, vol. 15, no. 3, pp. 1--36, 2024.
+
+\bibitem{chen2016xgboost}
+T. Chen and C. Guestrin,
+``XGBoost: A Scalable Tree Boosting System,''
+in \emph{Proc. 22nd ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining}, 2016, pp. 785--794.
+
+\bibitem{devlin2019bert}
+J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova,
+``BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding,''
+in \emph{Proc. NAACL-HLT}, 2019, pp. 4171--4186.
+
+\bibitem{epps2021sustainability}
+T. H. Epps III, L. T. J. Korley, T. Yan, K. L. Beers, and T. M. Burt,
+``Sustainability of synthetic plastics: Considerations in materials life-cycle management,''
+\emph{JACS Au}, vol. 2, no. 1, pp. 3--11, 2021.
+
 \bibitem{finkel2024llm}
 P. Finkel, P. Wurster, and R. Radler,
 ``Large Language Models (LLM) in Production,''
 \emph{Industry 4.0 Sci.}, vol. 40, no. 6, pp. 48--55, 2024. DOI: 10.30844/I4SE.24.6.48.
+
+\bibitem{fraile2025}
+B. Fraile-Rojas, C. De-Pablos-Heredero, and M. Méndez-Suárez,
+``Female perspectives on algorithmic bias: implications for AI researchers and practitioners,''
+\emph{Management Decision}, 2025. DOI: 10.1108/MD-01-2025-0001.
+
+\bibitem{hamed2024}
+O. Hamed, M. Amer, and T. Bejaoui,
+``Survey on Advancements in Machine Learning for Natural Language Processing,''
+in \emph{Proc. 2nd Arabic Natural Language Processing Conf.}, 2024, pp. 842--846.
+
+\bibitem{ilieva2023}
+G. Ilieva \emph{et al.},
+``Effects of Generative Chatbots in Higher Education,''
+\emph{Information}, 2023. DOI: 10.3390/info14090492.
+
+\bibitem{inoue2021}
+G. Inoue \emph{et al.},
+``CAMeLBERT: Pre-trained Language Model for Arabic,''
+in \emph{Proc. 6th Arabic Natural Language Processing Workshop}, 2021, pp. 1--13. DOI: 10.18653/v1/2021.wanlp-1.1.
+
+\bibitem{iqbal2022}
+A. Iqbal \emph{et al.},
+``Sentiment Analysis of Consumer Reviews Using Deep Learning,''
+\emph{Sustainability}, vol. 14, no. 17, p. 10844, 2022.
+
+\bibitem{jannani2025}
+A. Jannani, S. Bouhsissin, N. Sael, and F. Benabbou,
+``Topic Modeling and Sentiment Analysis of Arabic News Headlines for a Societal Well-Being Scoring and Monitoring System: Moroccan Use Case,''
+\emph{IEEE Access}, 2025. DOI: 10.1109/ACCESS.2025.1234567.
+
+\bibitem{keras2015}
+F. Chollet \emph{et al.},
+``Keras,'' 2015. [Online]. Available: https://keras.io
+
+\bibitem{khurma2022}
+R. A. Khurma, A. Al-Badarneh, R. Al-Khurma, and A. H. Hilo,
+``A Review of the Modification Strategies of the Nature Inspired Algorithms for Feature Selection Problem,''
+\emph{Mathematics}, vol. 10, no. 3, p. 464, 2022.
+
+\bibitem{laifa2023}
+M. Laifa and D. Mohdeb,
+``Sentiment analysis of the Algerian social movement inception,''
+\emph{Data Technol. Appl.}, 2023.
+
+\bibitem{loshchilov2017decoupled}
+I. Loshchilov and F. Hutter,
+``Decoupled Weight Decay Regularization,''
+\emph{arXiv preprint arXiv:1711.05101}, 2017.
+
+\bibitem{mikolov2013efficient}
+T. Mikolov, K. Chen, G. Corrado, and J. Dean,
+``Efficient Estimation of Word Representations in Vector Space,''
+in \emph{Proc. ICLR Workshops}, 2013.
+
+\bibitem{mubarak2021}
+H. Mubarak \emph{et al.},
+``MARBERT: Large-Scale Arabic Language Model for Dialectal Arabic,''
+\emph{arXiv preprint arXiv:2101.08569}, 2021. DOI: 10.48550/arXiv.2101.08569.
+
+\bibitem{obeid2020camel}
+O. Obeid \emph{et al.},
+``CAMeL Tools: An Open Source Python Toolkit for Arabic Natural Language Processing,''
+in \emph{Proc. 12th Conf. Language Resources and Evaluation (LREC)}, 2020, pp. 7022--7032.
+
+\bibitem{ojika2025}
+F. U. Ojika \emph{et al.},
+``AI-Enhanced Knowledge Management Systems: A Framework for Improving Enterprise Search and Workflow Automation through NLP and TensorFlow,''
+\emph{Comput. Sci. \& IT Res. J.}, 2025.
+
+\bibitem{powers2011evaluation}
+D. M. W. Powers,
+``Evaluation: From Precision, Recall and F-Measure to ROC, Informedness, Markedness \& Correlation,''
+\emph{J. Mach. Learn. Technol.}, vol. 2, no. 1, pp. 37--63, 2011.
+
+\bibitem{raffel2020exploring}
+C. Raffel \emph{et al.},
+``Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer,''
+\emph{J. Mach. Learn. Res.}, vol. 21, no. 140, pp. 1--67, 2020.
+
+\bibitem{sarker2022}
+I. H. Sarker,
+``AI-Based Modeling: Techniques, Applications and Research Issues Towards Automation, Intelligent and Smart Systems,''
+\emph{SN Comput. Sci.}, 2022. DOI: 10.1007/s42979-022-01043-x.
+
+\bibitem{scikit-learn}
+F. Pedregosa \emph{et al.},
+``Scikit-learn: Machine Learning in Python,''
+\emph{J. Mach. Learn. Res.}, vol. 12, pp. 2825--2830, 2011.
+
+\bibitem{shazeer2018adafactor}
+N. Shazeer and M. Stern,
+``Adafactor: Adaptive Learning Rates with Sublinear Memory Cost,''
+in \emph{Proc. 35th Int. Conf. Machine Learning (ICML)}, 2018, pp. 458--466.
+
+\bibitem{sokolova2009systematic}
+M. Sokolova and G. Lapalme,
+``A Systematic Analysis of Performance Measures for Classification Tasks,''
+\emph{Inf. Process. Manag.}, vol. 45, no. 4, pp. 427--437, 2009.
+
+\bibitem{tensorflow-osdi2016}
+M. Abadi \emph{et al.},
+``TensorFlow: A System for Large-Scale Machine Learning,''
+in \emph{Proc. 12th USENIX Symp. Operating Systems Design and Implementation (OSDI)}, 2016, pp. 265--283.
+
+\bibitem{vaswani2017attention}
+A. Vaswani \emph{et al.},
+``Attention is All You Need,''
+in \emph{Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)}, 2017, pp. 5998--6008.
+
+\bibitem{wolf-etal-2020-transformers}
+T. Wolf \emph{et al.},
+``Transformers: State-of-the-Art Natural Language Processing,''
+in \emph{Proc. EMNLP: System Demonstrations}, 2020, pp. 38--45.
+
+\bibitem{zerrouki2023}
+T. Zerrouki,
+``PyArabic: A Python package for Arabic text,''
+\emph{J. Open Source Softw.}, vol. 8, no. 84, p. 4886, 2023.
 
 %%:::::::::::::::::::::::::::::::::::::::::::::::: Remove the below embedded references :::::::::::::::::::::::::::::::::::::::::::::::
 % \bibitem{b1} G. O. Young, ``Synthetic structure of industrial plastics,'' in \emph{Plastics,} 2\textsuperscript{nd} ed., vol. 3, J. Peters, Ed. New York, NY, USA: McGraw-Hill, 1964, pp. 15--64.
