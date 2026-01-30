@@ -1,7 +1,7 @@
 @echo off
 setlocal
 
-set "WORKINGDIRECTORY=C:\Users\%USERNAME%\Documents\Dev\GitHub\Papers"
+set "WORKINGDIRECTORY=C:\Users\%USERNAME%\Documents\Dev\GitHub\SA"
 set "VENV=C:\Users\%USERNAME%\Envs\cml-xgboost-research-py3119"
 
 cd /d "%WORKINGDIRECTORY%"
