@@ -1,0 +1,914 @@
+%  LaTeX support: latex@mdpi.com 
+%  For support, please attach all files needed for compiling as well as the log file, and specify your operating system, LaTeX version, and LaTeX editor.
+
+%=================================================================
+\documentclass[journal,article,submit,pdftex,moreauthors]{Definitions/mdpi} 
+%\documentclass[preprints,article,submit,pdftex,moreauthors]{Definitions/mdpi} 
+% For posting an early version of this manuscript as a preprint, you may use "preprints" as the journal. Changing "submit" to "accept" before posting will remove line numbers.
+
+% Below journals will use APA reference format:
+% admsci, aieduc, behavsci, businesses, econometrics, economies, education, ejihpe, famsci, games, humans, ijcs, ijfs, journalmedia, jrfm, languages, psycholint, publications, tourismhosp, youth
+
+% Below journals will use Chicago reference format:
+% arts, genealogy, histories, humanities, jintelligence, laws, literature, religions, risks, socsci
+
+%--------------------
+% Class Options:
+%--------------------
+%----------
+% journal
+%----------
+% Choose between the following MDPI journals:
+% accountaudit, acoustics, actuators, addictions, adhesives, admsci, adolescents, aerobiology, aerospace, agriculture, agriengineering, agrochemicals, agronomy, ai, air, algorithms, allergies, alloys, amh, analytica, analytics, anatomia, anesthres, animals, antibiotics, antibodies, antioxidants, applbiosci, appliedchem, appliedmath, appliedphys, applmech, applmicrobiol, applnano, applsci, aquacj, architecture, arm, arthropoda, arts, asc, asi, astronomy, atmosphere, atoms, audiolres, automation, axioms, bacteria, batteries, bdcc, behavsci, beverages, biochem, bioengineering, biologics, biology, biomass, biomechanics, biomed, biomedicines, biomedinformatics, biomimetics, biomolecules, biophysica, biosensors, biosphere, biotech, birds, blockchains, bloods, blsf, brainsci, breath, buildings, businesses, cancers, carbon, cardiogenetics, catalysts, cells, ceramics, challenges, chemengineering, chemistry, chemosensors, chemproc, children, chips, cimb, civileng, cleantechnol, climate, clinbioenerg, clinpract, clockssleep, cmd, cmtr, coasts, coatings, colloids, colorants, commodities, complications, compounds, computation, computers, condensedmatter, conservation, constrmater, cosmetics, covid, crops, cryo, cryptography, crystals, csmf, ctn, curroncol, cyber, dairy, data, ddc, dentistry, dermato, dermatopathology, designs, devices, diabetology, diagnostics, dietetics, digital, disabilities, diseases, diversity, dna, drones, dynamics, earth, ebj, ecm, ecologies, econometrics, economies, education, eesp, ejihpe, electricity, electrochem, electronicmat, electronics, encyclopedia, endocrines, energies, eng, engproc, ent, entomology, entropy, environments, epidemiologia, epigenomes, esa, est, famsci, fermentation, fibers, fintech, fire, fishes, fluids, foods, forecasting, forensicsci, forests, fossstud, foundations, fractalfract, fuels, future, futureinternet, futureparasites, futurepharmacol, futurephys, futuretransp, galaxies, games, gases, gastroent, gastrointestdisord, gastronomy, gels, genealogy, genes, geographies, geohazards, geomatics, geometry, geosciences, geotechnics, geriatrics, glacies, grasses, greenhealth, gucdd, hardware, hazardousmatters, healthcare, hearts, hemato, hematolrep, heritage, higheredu, highthroughput, histories, horticulturae, hospitals, humanities, humans, hydrobiology, hydrogen, hydrology, hygiene, idr, iic, ijerph, ijfs, ijgi, ijmd, ijms, ijns, ijpb, ijt, ijtm, ijtpp, ime, immuno, informatics, information, infrastructures, inorganics, insects, instruments, inventions, iot, j, jal, jcdd, jcm, jcp, jcs, jcto, jdad, jdb, jeta, jfb, jfmk, jimaging, jintelligence, jlpea, jmahp, jmmp, jmms, jmp, jmse, jne, jnt, jof, joitmc, joma, jop, jor, journalmedia, jox, jpbi, jpm, jrfm, jsan, jtaer, jvd, jzbg, kidney, kidneydial, kinasesphosphatases, knowledge, labmed, laboratories, land, languages, laws, life, lights, limnolrev, lipidology, liquids, literature, livers, logics, logistics, lubricants, lymphatics, machines, macromol, magnetism, magnetochemistry, make, marinedrugs, materials, materproc, mathematics, mca, measurements, medicina, medicines, medsci, membranes, merits, metabolites, metals, meteorology, methane, metrics, metrology, micro, microarrays, microbiolres, microelectronics, micromachines, microorganisms, microplastics, microwave, minerals, mining, mmphys, modelling, molbank, molecules, mps, msf, mti, multimedia, muscles, nanoenergyadv, nanomanufacturing, nanomaterials, ncrna, ndt, network, neuroglia, neurolint, neurosci, nitrogen, notspecified, nursrep, nutraceuticals, nutrients, obesities, oceans, ohbm, onco, oncopathology, optics, oral, organics, organoids, osteology, oxygen, parasites, parasitologia, particles, pathogens, pathophysiology, pediatrrep, pets, pharmaceuticals, pharmaceutics, pharmacoepidemiology, pharmacy, philosophies, photochem, photonics, phycology, physchem, physics, physiologia, plants, plasma, platforms, pollutants, polymers, polysaccharides, populations, poultry, powders, preprints, proceedings, processes, prosthesis, proteomes, psf, psych, psychiatryint, psychoactives, psycholint, publications, purification, quantumrep, quaternary, qubs, radiation, reactions, realestate, receptors, recycling, regeneration, religions, remotesensing, reports, reprodmed, resources, rheumato, risks, robotics, rsee, ruminants, safety, sci, scipharm, sclerosis, seeds, sensors, separations, sexes, signals, sinusitis, siuj, skins, smartcities, sna, societies, socsci, software, soilsystems, solar, solids, spectroscj, sports, standards, stats, std, stresses, surfaces, surgeries, suschem, sustainability, symmetry, synbio, systems, tae, targets, taxonomy, technologies, telecom, test, textiles, thalassrep, therapeutics, thermo, timespace, tomography, tourismhosp, toxics, toxins, transplantology, transportation, traumacare, traumas, tropicalmed, universe, urbansci, uro, vaccines, vehicles, venereology, vetsci, vibration, virtualworlds, viruses, vision, waste, water, wem, wevj, wild, wind, women, world, youth, zoonoticdis
+
+%---------
+% article
+%---------
+% The default type of manuscript is "article", but can be replaced by: 
+% abstract, addendum, article, benchmark, book, bookreview, briefcommunication, briefreport, casereport, changes, clinicopathologicalchallenge, comment, commentary, communication, conceptpaper, conferenceproceedings, correction, conferencereport, creative, datadescriptor, discussion, entry, expressionofconcern, extendedabstract, editorial, essay, erratum, fieldguide, hypothesis, interestingimages, letter, meetingreport, monograph, newbookreceived, obituary, opinion, proceedingpaper, projectreport, reply, retraction, review, perspective, protocol, shortnote, studyprotocol, supfile, systematicreview, technicalnote, viewpoint, guidelines, registeredreport, tutorial,  giantsinurology, urologyaroundtheworld
+% supfile = supplementary materials
+
+%----------
+% submit
+%----------
+% The class option "submit" will be changed to "accept" by the Editorial Office when the paper is accepted. This will only make changes to the frontpage (e.g., the logo of the journal will get visible), the headings, and the copyright information. Also, line numbering will be removed. Journal info and pagination for accepted papers will also be assigned by the Editorial Office.
+
+%------------------
+% moreauthors
+%------------------
+% If there is only one author the class option oneauthor should be used. Otherwise use the class option moreauthors.
+
+%---------
+% pdftex
+%---------
+% The option pdftex is for use with pdfLaTeX. Remove "pdftex" for (1) compiling with LaTeX & dvi2pdf (if eps figures are used) or for (2) compiling with XeLaTeX.
+
+
+%=================================================================
+% MDPI internal commands - do not modify
+\firstpage{1} 
+\makeatletter 
+\setcounter{page}{\@firstpage} 
+\makeatother
+\pubvolume{1}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2025}
+\copyrightyear{2025}
+%\externaleditor{Firstname Lastname} % More than 1 editor, please add `` and '' before the last editor name
+\datereceived{ } 
+\daterevised{ } % Comment out if no revised date
+\dateaccepted{ } 
+\datepublished{ } 
+%\datecorrected{} % For corrected papers: "Corrected: XXX" date in the original paper.
+%\dateretracted{} % For retracted papers: "Retracted: XXX" date in the original paper.
+\hreflink{https://doi.org/} % If needed use \linebreak
+%\doinum{}
+%\pdfoutput=1 % Uncommented for upload to arXiv.org
+%\CorrStatement{yes}  % For updates
+%\longauthorlist{yes} % For many authors that exceed the left citation part
+%\IsAssociation{yes} % For association journals
+
+%=================================================================
+% Add packages and commands here. The following packages are loaded in our class file: fontenc, inputenc, calc, indentfirst, fancyhdr, graphicx, epstopdf, lastpage, ifthen, float, amsmath, amssymb, lineno, setspace, enumitem, mathpazo, booktabs, titlesec, etoolbox, tabto, xcolor, colortbl, soul, multirow, microtype, tikz, totcount, changepage, attrib, upgreek, array, tabularx, pbox, ragged2e, tocloft, marginnote, marginfix, enotez, amsthm, natbib, hyperref, cleveref, scrextend, url, geometry, newfloat, caption, draftwatermark, seqsplit
+% cleveref: load \crefname definitions after \begin{document}
+
+%%% ===== Enable the Arabic tetxs  ===== 
+\usepackage[bidi=default, english]{babel}
+\usepackage[LAE, T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{multirow}
+%%% ===== Enable the red color for comments (Remove before submission) =====
+\usepackage{xcolor}
+
+% Command for red comments
+%\newcommand{\commentred}[1]{\textcolor{red}{#1}}
+\newcommand{\commentOH}[1]{\textcolor{red}{\textbf{OH:} #1}}
+
+% Command for green comments
+\newcommand{\commentTZ}[1]{\textcolor{green}{\textbf{TZ:} #1}}
+
+% Command for blue comments
+\newcommand{\commentTD}[1]{\textcolor{blue}{\textbf{TD:} #1}}
+
+%=================================================================
+% Please use the following mathematics environments: Theorem, Lemma, Corollary, Proposition, Characterization, Property, Problem, Example, ExamplesandDefinitions, Hypothesis, Remark, Definition, Notation, Assumption
+%% For proofs, please use the proof environment (the amsthm package is loaded by the MDPI class).
+
+%=================================================================
+% Full title of the paper (Capitalized)
+
+\Title{Advancing Depression Detection in Arabic Social Media: Feature-Enriched Boosting and Transformer Approaches}
+
+% MDPI internal command: Title for citation in the left column
+\TitleCitation{Advancing Depression Detection in Arabic Social Media: Feature-Enriched Boosting and Transformer Approaches}
+
+% Author Orchid ID: enter ID or remove command
+\newcommand{\orcidauthorA}{0000-0000-0000-000X} % Add \orcidA{} behind the author's name
+%\newcommand{\orcidauthorB}{0000-0000-0000-000X} % Add \orcidB{} behind the author's name
+
+% Authors, for the paper (add full first names)
+\Author{Osama Hamed$^{1}$\orcidA{0009-0008-1535-4238}, Tasneem Duridi$^{2}$\orcidA{0000-0001-8809-0781}, and Firstname Lastname $^{3}$}
+
+
+%\longauthorlist{yes}
+
+% MDPI internal command: Authors, for metadata in PDF
+\AuthorNames{Firstname Lastname, Firstname Lastname and Firstname Lastname}
+
+% MDPI internal command: Authors, for citation in the left column, only choose below one of them according to the journal style
+% If this is a Chicago style journal 
+% (arts, genealogy, histories, humanities, jintelligence, laws, literature, religions, risks, socsci): 
+% Lastname, Firstname, Firstname Lastname, and Firstname Lastname.
+
+% If this is a APA style journal 
+% (admsci, behavsci, businesses, econometrics, economies, education, ejihpe, games, humans, ijfs, journalmedia, jrfm, languages, psycholint, publications, tourismhosp, youth): 
+% Lastname, F., Lastname, F., \& Lastname, F.
+
+% If this is a ACS style journal (Except for the above Chicago and APA journals, all others are in the ACS format): 
+% Lastname, F.; Lastname, F.; Lastname, F.
+\isAPAStyle{%
+       \AuthorCitation{Lastname, F., Lastname, F., \& Lastname, F.}
+         }{%
+        \isChicagoStyle{%
+        \AuthorCitation{Lastname, Firstname, Firstname Lastname, and Firstname Lastname.}
+        }{
+        \AuthorCitation{Hamed, O.; Lastname, F.; Lastname, F.}
+        }
+}
+
+% Affiliations / Addresses (Add [1] after \address if there is only one affiliation.)
+\address{%
+$^{1}$ \quad Affiliation 1; e-mail@e-mail.com\\
+$^{2}$ \quad Affiliation 2; tasneem.duridi@ptuk.edu.ps\\
+$^{3}$ \quad Affiliation 3; e-mail@e-mail.com
+}
+
+
+% Contact information of the corresponding author
+\corres{Correspondence: e-mail@e-mail.com; Tel.: (optional; include country code; if there are multiple corresponding authors, add author initials) +xx-xxxx-xxx-xxxx (F.L.)}
+
+% Current address and/or shared authorship
+%\firstnote{Current address: Affiliation.}  
+% Current address should not be the same as any items in the Affiliation section.
+
+%\secondnote{These authors contributed equally to this work.}
+% The commands \thirdnote{} till \eighthnote{} are available for further notes.
+
+%\simplesumm{} % Simple summary
+
+%\conference{} % An extended version of a conference paper
+
+% Abstract (Do not insert blank lines, i.e. \\) 
+\abstract{A single paragraph of about 200 words maximum. For research articles, abstracts should give a pertinent overview of the work. We strongly encourage authors to use the following style of structured abstracts, but without headings: (1) Background: place the question addressed in a broad context and highlight the purpose of the study; (2) Methods: describe briefly the main methods or treatments applied; (3) Results: summarize the article's main findings; (4) Conclusions: indicate the main conclusions or interpretations. The abstract should be an objective representation of the article, it must not contain results which are not presented and substantiated in the main text and should not exaggerate the main conclusions.}
+
+% Keywords
+\keyword{depression detection; feature-enriched boosting; keyword 3 (List three to ten pertinent keywords specific to the article; yet reasonably common within the subject discipline.)} 
+
+% The fields PACS, MSC, and JEL may be left empty or commented out if not applicable
+%\PACS{J0101}
+%\MSC{}
+%\JEL{}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal Diversity
+%\LSID{\url{http://}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal Applied Sciences
+%\featuredapplication{Authors are encouraged to provide a concise description of the specific application or a potential application of the work. This section is not mandatory.}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal Data
+%\dataset{DOI number or link to the deposited data set if the data set is published separately. If the data set shall be published as a supplement to this paper, this field will be filled by the journal editors. In this case, please submit the data set as a supplement.}
+%\datasetlicense{License under which the data set is made available (CC0, CC-BY, CC-BY-SA, CC-BY-NC, etc.)}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal BioTech, Fishes, Neuroimaging and Toxins
+%\keycontribution{The breakthroughs or highlights of the manuscript. Authors can write one or two sentences to describe the most important part of the paper.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal Encyclopedia
+%\encyclopediadef{For entry manuscripts only: please provide a brief overview of the entry title instead of an abstract.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Different journals have different requirements. Please check the specific journal guidelines in the "Instructions for Authors" on the journal's official website.
+%\addhighlights{yes}
+%\renewcommand{\addhighlights}{%
+%
+%\noindent The goal is to increase the discoverability and readability of the article via search engines and other scholars. Highlights should not be a copy of the abstract, but a simple text allowing the reader to quickly and simplified find out what the article is about and what can be cited from it. Each of these parts should be devoted up to 2~bullet points.\vspace{3pt}\\
+%\textbf{What are the main findings?}
+% \begin{itemize}[labelsep=2.5mm,topsep=-3pt]
+% \item First bullet.
+% \item Second bullet.
+% \end{itemize}\vspace{3pt}
+%\textbf{What is the implication of the main finding?}
+% \begin{itemize}[labelsep=2.5mm,topsep=-3pt]
+% \item First bullet.
+% \item Second bullet.
+% \end{itemize}
+%}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \setcounter{section}{-1} %% Remove this when starting to work on the template.
+% \section{How to Use this Template}
+% The order and names of article sections may differ from the requirements of the journal (e.g., the positioning of the Materials and Methods section).
+
+\section{Introduction}
+\label{sec:introduction}
+
+\commentTZ{To add your comments in green.} 
+
+\commentTD{To add your comments in blue.}
+
+Mental health disorders have become an escalating global public health concern, particularly following the COVID-19 pandemic, which exacerbated psychosocial stressors worldwide. According to the World Health Organization (WHO), over 280 million individuals currently suffer from depression, making it one of the leading causes of disability and suicide globally~\cite{WHO2023}. Within Arab societies, depression has become increasingly prevalent; a survey by the Arab Barometer reported that approximately 30\% of Arabs have experienced depressive symptoms~\cite{ArabBarometer2022}. Depression profoundly impacts emotional, cognitive, and physical functioning, manifesting in symptoms such as hopelessness, loss of interest, appetite changes, fatigue, and suicidal ideation~\cite{Marcus2012}. Early detection plays a vital role in enabling preventive interventions and mitigating severe outcomes such as self-harm and suicide.
+
+The widespread adoption of social media has opened new avenues for mental health monitoring. Social media platforms such as Twitter (now X) allow users to share their emotional states through text, images, and interactions, thereby generating large-scale behavioral data that reflect psychological conditions~\cite{Hassib2022}. In recent years, Natural Language Processing (NLP) has become instrumental in identifying depression and related mental health disorders through text-based analysis. NLP techniques facilitate feature extraction, emotion recognition, and sentiment classification from unstructured social media content~\cite{Alasmari2025}. Researchers have successfully employed machine learning (ML) and deep learning (DL) methods—including boosting algorithms (e.g., AdaBoost, XGBoost, LightGBM) and transformer-based models such as AraBERT, MARBERT, and AraELECTRA—to improve the accuracy of depression detection~\cite{Chen2016,Ke2017,Antoun2020,AbdulMageed2021}.
+
+Nevertheless, the Arabic social media contents present unique challenges for NLP-based mental health analysis. The Arabic language comprises more than 22 dialects, each with distinct vocabulary, syntax, and orthography. Moreover, informal writing styles and code-switching on social media complicate tokenization and semantic interpretation~\cite{Zerrouki2023}. As noted by Hassib et~al.~\cite{Hassib2022}, detecting depression in Arabic tweets requires specialized preprocessing and dialect-robust embedding models. Similarly, Maghraby and Ali~\cite{Maghraby2022} developed the Modern Standard Arabic Mood-Changing and Depression Dataset, which employed the Patient Health Questionnaire-9 (PHQ-9) criteria to collect and annotate over 1,200 tweets for early depression screening. These efforts illustrate the growing recognition of culturally and linguistically adapted corpora for mental health research in Arabic.
+
+At the same time, digital mental health interventions have gained traction in multilingual contexts. A large-scale implementation study in Germany showed that Arabic-language online platforms such as \textit{iFightDepression\textregistered{}} improved accessibility but faced cultural and adoption barriers~\cite{Reich2024}. These findings underscore the importance of culturally sensitive AI solutions for mental health detection and support. Complementing such initiatives, Alasmari~\cite{Alasmari2025} provided a comprehensive scoping review revealing that transformer-based architectures, particularly AraBERT and MARBERT, consistently outperform traditional ML models for Arabic mental health tasks, achieving accuracies above 98\%.
+
+%% 21-12-2025 OH: Add the Kaggel link as footnote!
+Despite significant progress, comparative evaluations integrating feature-enriched boosting and transformer-based approaches for Arabic depression detection remain scarce. Many prior studies have relied solely on either classical ML or deep contextual models, overlooking hybrid strategies that combine handcrafted linguistic features with contextual embeddings. Addressing this gap, this study investigates diverse NLP and ML approaches for depression detection in Arabic social media posts, leveraging the publicly available Arabic Depression Tweets Dataset~\cite{Kaggle2023}. The analysis encompasses traditional classifiers (SVM, Naïve Bayes, Logistic Regression), deep neural architectures (Bi-LSTM), boosting ensembles (AdaBoost, XGBoost, LightGBM), and transformer models (AraBERT, MARBERT). By comparing their performance across multiple feature extraction techniques (TF-IDF, Word2Vec, BERT embeddings), this study aims to identify the most robust and generalizable approach for Arabic depression detection.
+
+
+The remainder of this paper is structured as follows: Section~\ref{sec:related_work} reviews related studies; Section~\ref{sec:methodology} outlines the dataset, methodology, evaluation metrics, and experimental setup; Section~\ref{sec:results} presents and discusses the results; and finally Section~\ref{sec:conclusion} concludes with implications and directions for future research.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Related Work}
+% \section{Background}
+\label{sec:related_work}
+
+\subsection{Arabic Depression Datasets}
+Arabic depression detection has emerged as a growing research area, driven mainly by the availability of social-media data and the need for automated mental-health monitoring tools. Early work focused on collecting and annotating small tweet-based corpora. One of the most influential resources is the Modern Standard Arabic Mood Changing and Depression Dataset \citep{maghraby2022msadataset}, which applies PHQ-9 categories to label depressive symptoms in Arabic tweets. The dataset captures linguistic indicators such as sadness, hopelessness, loss of interest, and suicidal ideation, offering a structured way to model depression signals in Arabic text.
+Other efforts examined the role of digital interventions for Arabic-speaking users. Reich et al. \citep{reich2024arabicinterventions} analyzed the acceptability of Arabic-language online interventions in a German clinical context and found substantial interest among Arabic speakers, though adoption barriers remain. These findings highlight the need for computational screening tools that can operate across dialects and platforms.
+A recent scoping review \citep{alasmari2025scopingreview} mapped the existing landscape of Arabic NLP for mental health and confirmed that most datasets are small, imbalanced, and heavily biased toward Gulf and Egyptian dialects. This reinforces the importance of unified preprocessing and annotation guidelines.
+
+\subsection{Classical and Machine Learning Approaches}
+Early depression detection studies relied on classical machine-learning pipelines using TF–IDF vectors, sentiment lexicons, and statistical features. Several recent works outside the Arabic domain provide important methodological insights. Rosadi et al. \citep{rosadi2025mentalhealthclassification} explored mental-health prediction using the Synthetic Minority Oversampling TEchnique (SMOTE) and a soft-voting ensemble, showing the benefit of balancing techniques and model fusion for psychological assessment.
+Similarly, Liu et al. \citep{liu2025collegementalhealth} proposed a machine-learning framework for assessing mental-health risk among university students using feature importance analysis. Their results demonstrated that simple models combined with well-engineered features can achieve strong predictive power, especially in small or noisy datasets.
+Sensor-based monitoring has also been investigated. Padmakala and Gopukumar \citep{padmakala2025predictiveanalytics} used sensor data and machine learning to detect major depressive disorder, highlighting the value of multimodal signals for early detection.
+These studies, although non-Arabic, provide transferable lessons for Arabic depression detection, particularly in terms of handling imbalance, model explainability, and multimodal integration.
+
+\subsection{Deep Learning and Transformer-Based Approaches}
+Transformer models became the dominant approach for Arabic depression detection after outperforming classical pipelines across multiple datasets. Hassib et al. introduced AraDepSu, a transformer-based model that detects depression and suicidal ideation in Arabic Twitter posts \citep{hassib2022aradepsu}. Their experiments showed that fine-tuned transformer architectures capture contextual and dialect-specific signals more effectively than traditional models.
+Another Arabic study by Baalawi et al. \citep{baalawi2025detectingarabicdepression} evaluated AI-based methods on Arabic text and confirmed the advantages of deep contextual models for detecting depressive expressions.
+Beyond Arabic, several studies demonstrated the broader effectiveness of transformer architectures. Kerasiotis et al. \citep{kerasiotis2024transformerdepression} proposed a transformer model enriched with auxiliary features, such as emotion signals and user metadata, for social-media depression detection. Their results showed that combining language models with external features improves robustness under domain shift.
+Anshul et al. \citep{anshul2024multimodaldepression} developed a multimodal framework that integrates text, image, and behavioral features for COVID-19-era depression detection. This reinforces the importance of feature fusion—an approach directly aligned with the goals of the present study.
+Complementing these results, Mohammed and Hassani \citep{mohammed2025soranikurdish} compared multiple machine-learning methods for detecting depression in Sorani Kurdish posts, confirming that linguistic depression signals generalize across languages and that model performance increases with richer feature representation.
+
+\subsection{Recent Reviews and Remaining Research Gaps}
+A comprehensive review of machine-learning and deep-learning techniques for depression detection was presented by Bin Tahir et al. \citep{bintahir2025depressionreview}. Their findings show consistent dominance of transformer models but also highlight unresolved issues such as dataset imbalance, dialectal variation, and the lack of standard evaluation protocols.
+These gaps were further emphasized in Arabic-focused work \citep{alasmari2025scopingreview}, where the absence of unified datasets and annotation methods limits cross-study comparison.
+Recent work also explored algorithmic improvements for depression detection. Rohei et al. \citep{rohei2025featureboosting} proposed a feature-enhanced boosting algorithm that improves classification stability on noisy social-media data. Their findings support hybrid models that combine statistical features with contextual embeddings—an approach that aligns with the methodology applied in the present study.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Materials and Methods}
+\label{sec:methodology}
+
+\subsection{Dataset}
+This study utilizes the Arabic Depression Tweets Dataset, publicly available on Kaggle, which comprises 15,000 Arabic-language tweets curated for the purpose of detecting depression-related expressions in social media content. Each tweet is manually annotated with a binary classification label indicating either Depression or Non-Depression. Specifically, the dataset contains 7,513 tweets labeled as Depression and 7,487 labeled as Non-Depression, demonstrating a nearly balanced class distribution that supports unbiased model training and evaluation. In addition to the primary labels, the dataset includes two auxiliary binary features—a negation flag and an intensifier flag—which capture linguistic phenomena that can significantly influence the interpretation of psychological states in text. The tweets encompass both Modern Standard Arabic (MSA) and a variety of Arabic dialects, ensuring broad linguistic representation conducive to robust model generalization. Annotation was performed by native Arabic speakers with expertise in linguistics and psychology to ensure the reliability and validity of the labels. All data were collected from publicly accessible posts on X (formerly Twitter), and any personally identifiable information was removed to preserve user privacy.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=8cm]{img/BalancedDataset.png}
+    \caption{Overview of the dataset structure and labeling scheme.}
+    \label{fig1}
+\end{figure}
+
+\subsection{Data Preprocessing and Preparation}
+\commentTD{We need to modify based on the last preprocessing \\}
+Prior to model development, a systematic preprocessing procedure was applied to refine the dataset and ensure the textual input was both linguistically coherent and computationally suitable for analysis. Given the informal and heterogeneous nature of Arabic text on social media platforms, the preprocessing stage focused on reducing orthographic noise and standardizing text representation while maintaining essential linguistic and dialectal features.
+
+All tweets underwent diacritic removal, eliminating short vowels and elongation marks (Tatwil/Kashida) that are inconsistently used in user-generated content and can introduce unnecessary lexical variability. Additionally, orthographic normalization was selectively applied to unify common letter variants (e.g., 
+``\foreignlanguage{arabic}{إ}'', ``\foreignlanguage{arabic}{أ}'', and ``\foreignlanguage{arabic}{آ}'' normalized to ``\foreignlanguage{arabic}{ا}''), promoting uniformity in tokenization without erasing dialectal distinctions.
+
+
+To further enhance textual clarity, punctuation marks, emojis, English words, and numeric characters were removed, as these elements typically do not contribute to semantic meaning in the context of depression detection. Repetitive characters and excessive whitespace were also normalized to produce a more consistent linguistic structure across samples. These operations collectively aimed to reduce noise while preserving the underlying syntactic and semantic patterns relevant to mental health expression in Arabic text.
+
+The final corpus resulting from this process represents a clean, linguistically standardized, and noise-reduced dataset, optimized for the subsequent fine-tuning of transformer-based language models. This careful preparation ensured that the models were trained on high-quality input data, thereby improving their ability to capture subtle linguistic cues associated with depressive language. Table~\ref{tab:depression-cleaning} presents illustrative examples of Arabic tweets before and after preprocessing, along with their Buckwalter transliterations \citep{zerrouki2023}.
+
+The depression-labeled example expresses a strong sense of pervasive and indescribable depression affecting people in general, accompanied by a plea for divine support (“I swear, I see everyone suffering from indescribable depression—may God help us”). In contrast, the non-depression example conveys gratitude and positive affect, describing a pleasant day filled with positive energy (“Praise be to God, today was beautiful and full of positive energy”).
+
+\begin{table}[ht]
+\centering
+\caption{Sample Arabic tweets before and after preprocessing with Buckwalter transliteration.}
+\label{tab:depression-cleaning}
+\begin{tabularx}{\textwidth}{
+>{\raggedright\arraybackslash}l
+>{\raggedright\arraybackslash}X
+>{\raggedright\arraybackslash}X
+>{\raggedright\arraybackslash}X
+}
+\toprule
+\textbf{Label} & \textbf{Before Cleaning} & \textbf{After Cleaning} & \textbf{Buckwalter Transliteration} \\
+\midrule
+
+Depression &
+\foreignlanguage{arabic}{محد قالي ان عمر العشرينات يجيك معاه جعطه اكتئاب مجاناً} &
+\foreignlanguage{arabic}{محد قالي ان عمر العشرينات يجيك معاه جعطه اكتءاب مجانا} &
+\texttt{mHd qAlY An `mr Al`shrynAt yjyk m`Ah j`Tt AktAb mjAnAn} \\
+
+Non-Depression &
+\foreignlanguage{arabic}{اليوم من أحب الايام لقلبي كبر حبيبتي وصحبتي وكل حياتي فيه ويكبر حُبها بقلبي هابي بيرثداي لروحي}%
+\foreignlanguage{english}{ا\_x000D\_ \_x000D\_}%
+\includegraphics[height=1em]{img/heart.png} &
+\foreignlanguage{arabic}{اليوم احب الايام لقلبي كبر حبيبتي وصحبتي وكل حياتي ويكبر حبها بقلبي هابي بيرثداي لروحي} &
+\texttt{AlYwm AHb Al`AyAm lqlbI kbr HBybty wS`HbtI wkl HyAty wykbwr HbhA bqlbI HAby ByrthdAy lrwHy} \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Methodology}
+The primary objective of this study is to enhance the automatic detection of depression in Arabic social media text. To achieve this, a comprehensive experimental framework is designed, incorporating a diverse set of traditional machine learning, deep learning, and transformer-based models. These approaches are systematically organized into three main categories to ensure a structured and fair comparison.
+
+Figure~\ref{fig:methodology} illustrates the overall architecture of the proposed framework. The pipeline begins with raw Arabic tweets, which undergo a preprocessing stage aimed at reducing noise and standardizing textual representation. This stage includes diacritics and Tatweel removal, orthographic normalization, elimination of punctuation, emojis, URLs, English words, and numbers, as well as normalization of repeated characters and whitespace.
+
+Following preprocessing, the framework diverges into two main representation strategies. For traditional machine learning and deep learning models, explicit feature extraction techniques are applied. These include TF-IDF and Word2Vec representations, as well as contextual embeddings derived from AraBERT-Twitter. These representations serve as input features for conventional classifiers such as Naive Bayes, Support Vector Machine (SVM), and XGBoost, in addition to the Bidirectional Long Short-Term Memory (Bi-LSTM) model.
+
+In contrast, transformer-based models operate directly on the preprocessed text without requiring separate feature extraction. Instead, they utilize their internal tokenization and embedding mechanisms to learn contextual representations end-to-end. The transformer models considered in this study include AraBERTv0.2-Twitter-base, QARiB, SaudiBERT, AraELECTRA, and MARBERT.
+
+For data partitioning, two evaluation scenarios are considered. In the first scenario, the \textit{CairoDep\_clean} dataset is split into 80\% for training and 20\% for testing. In the second scenario, the models are trained on the full \textit{CairoDep\_clean} dataset (100\%) and evaluated on an external dataset, \textit{ADT\_test} (100\%), to assess generalization performance across datasets.
+Finally, all models produce predictions for a binary classification task, distinguishing between Depression and Non-Depression classes. The performance of each model is evaluated using standard classification metrics to enable a comprehensive comparison across different modeling approaches.
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{img/methodology_diagram.png}
+    \caption{Overview of the proposed methodology.}
+    \label{fig:methodology}
+\end{figure}
+
+\subsubsection{Traditional Machine Learning Algorithms}
+
+\begin{itemize}
+\item Naive Bayes (NB): NB is a supervised machine learning algorithm grounded in Bayes’ theorem. As the name implies, it is deemed naive because it relies on the assumption of conditional independence among the input features \cite{hossain2024machine}. The scikit-learn Python library used to offer three different implementations for the Naive Bayes classifier: Gaussian Naive Bayes (GaussianNB), Multinomial Naive Bayes (MultinomialNB), and Bernoulli Naive Bayes (BernoulliNB) \cite{muller2016introduction}. Checking the official scikit-learn website \footnote{\url{https://scikit-learn.org/stable/modules/naive_bayes.html}}, we found two additional implementations: Complement Naive Bayes (ComplementNB), and Categorical Naive Bayes (CategoricalNB).  As per our experiments, we are using the MultinomialNB implementation and consider it as baseline model. Investigating the other implementations of NB is considered to be beyond the scope of this paper.
+
+\item Support Vector Machine (SVM) :
+\item Adaptive Boosting (AdaBoost) \cite{Alzoubi2024Ada}: AdaBoost is an ensemble machine learning classifier. It is built sequentially by combining weak classifiers one after another. It works by giving the same weight (importance) for the data instances at the start, then, in each iteration, more weight is assigned to misclassified samples, ensuring subsequent learners focus on these cases. The learners' predictions are, then,  combined through a weighted sum. Due to its sequential nature, it is slower; however, it is less prone to overfitting. As per our experiment, we used two AdaBoost models, one with a decision tree as the base learner (classifier) and the other with SVM as the base learner. 
+\item eXtreme Gradient Boosting (XGBoost) \cite{rifai2022XGB}: XGBoost is an advanced ensemble machine learning technique based on gradient boosting. It combines decision trees (weak learners) to form one strong classifier, iteratively correcting misclassifications from previous trees. With an explicit regularization term in its objective function, XGBoost can control the tree complexity and hence, prevent overfitting. Moreover, it works efficiently on large data due to the parallel tree boosting implementation. 
+\item Light Gradient-Boosting Machine (LightGBM) \cite{Alzamzami2020Light}: LightGBM is a gradient ensemble learning machine learning algorithm. It uses decision trees as base classifiers and combine them sequentially to iteratively correct the error in the classification, where a new tree attempts to correct the misclassifications made by all previously added trees. LightGBM is designed for high performance and low computational time on large datasets. The primary difference between XGBoost and LightGBM is in their tree growth strategy; level-wise growth in XGBoost vs. leaf-wise growth in LightGBM \cite{putra2024XGBVSLight}. However, even though LightGBM is faster on large datasets, it has a higher overfitting risk, especially on small datasets. 
+\end{itemize}
+
+\subsubsection{Traditional Deep Learning Algorithms}
+
+\begin{itemize}
+\item Bidirectional Long Short-Term Memory (Bi-LSTM) \cite{Alqani2023bilstm}: Bi-LSTM is a deep learning model based on recurrent neural networks(RNN). It is called bidirectional because it processes the text sequences in both directions, forward and backward, allowing the model to capture the context information. This is valuable in language processing and analysis tasks where semantic and syntactic relations come from both sides of the word. Bi-LSTM has been widely used in Arabic text classification due to its ability to capture complex linguistic patterns in social media texts. 
+\end{itemize}
+
+\subsubsection{ Arabic BERT Models}
+Figure \ref{BERT_input_Words} illustrates the architecture and workflow of an Arabic BERT model applied to the task of depression detection. The process starts with tokenizing the Arabic input text and augmenting it with special tokens such as \texttt{[CLS]} (classification token) and \texttt{[SEP]} (separator token). Each token is represented by the combination of three embedding types: token embeddings that capture semantic information, segment embeddings that distinguish different parts of the input, and position embeddings that encode the sequential order of tokens.
+
+The combined embeddings are then processed through multiple stacked transformer encoder layers that employ self-attention mechanisms to model contextual dependencies across the entire sequence. The final hidden representation corresponding to the \texttt{[CLS]} token is extracted as a global representation of the input text and passed to a fully connected classification layer followed by a softmax function. The model outputs a binary prediction, classifying the input text as either \textit{Depressed} or \textit{Non-Depressed}. This workflow highlights the effectiveness of BERT in learning deep contextual representations for Arabic depression detection.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=15cm]{img/BERT_input_Words.png}
+   \caption{Workflow of the Arabic BERT model for depression detection: input text is tokenized, embedded (token, segment, position), processed through transformer layers, and classified via the [CLS] token using a fully connected softmax layer into Depressed or Non-Depressed.}
+    \label{BERT_input_Words}
+\end{figure}
+
+Five pre-trained BERT models were fine-tuned with a binary classification head on the dataset. These models, summarized in Table \ref{tab:arabic_bert_models}, are all based on the BERT$_{base}$ architecture but differ in the training resources and corpora employed. The specific characteristics and motivations for selecting each model are outlined below.
+
+\begin{itemize}
+\item AraBERTv0.2-Twitter-base \cite{antoun2020arabert}: This model is specifically tailored for Arabic dialects and tweets, making it particularly effective in detecting hate speech on social media platforms. It was trained on around 60 million Arabic tweets and incorporates commonly used words and emojis typical of tweet communication. Its emphasis on short, informal text aligns well with the tweets and brief sentences dataset.
+\item MARBERT \cite{abdul-mageed-etal-2021-arbert}: Model pre-trained on a massive dataset of 1 billion tweets, covering both MSA and various Arabic dialects. The dataset consists of 128 GB of text (15.6 billion tokens), making it the largest pretraining corpus for Arabic models. With an architecture similar to BERTbase and 163 million parameters, MARBERTv2 has been evaluated for a range of tasks, including sentiment analysis, dialect identification, named entity recognition, and hate speech detection. Its diverse training across both Arabic social media and news sources makes it a versatile model for analyzing different forms of Arabic.
+
+\item QARiB \cite{abdelali2021pre}: The Qatar Computing Research Institute (QCRI) created "QCRI Arabic and Dialectal BERT," which is short for "QCRI Arabic and Natural Language Processing." It was trained on 180 million text sentences and 420 million tweets, spanning multiple Arabic dialects in addition to MSA, a diverse dataset. The Abulkhair Arabic Corpus, OPUS, Arabic GigaWord, and other text corpora were the sources of the data in addition to the Twitter API. QARiB, which addresses the intricacies of Arabic linguistic structures across dialects, is ideally suited for tasks like sentiment analysis and text classification. It has 110 million parameters, 12 attention heads, 768 hidden units, and 12 encoder layers.
+
+\item SaudiBERT \citep{qarah2024saudibert} The Saudi Forum Corpus, which has over 70 million words gathered from different Saudi online forums, and the Saudi Tweets Mega Corpus (STMC), which has over 141 million tweets, were the two large corpora used to pre-train this model.
+
+
+\item AraELECTRA \cite{antoun2020araelectra}: is an Arabic-specific model that employs a replacement token detection pre-training objective and is based on the ELECTRA framework. Pre-trained entirely on huge Arabic corpora, AraELECTRA offers rapid training and good performance on Arabic NLP tasks, making it well-suited for AI-generated text identification in Arabic news domains.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{Overview of Arabic pre-trained language models used in this study.}
+\label{tab:arabic_bert_models}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{lXcc}
+\toprule
+\textbf{Model} & \textbf{Training Data} & \textbf{Corpus Size} & \textbf{Dialect Coverage} \\
+\midrule
+AraBERTv0.2-Twitter 
+& Arabic tweets and news text 
+& 77 GB 
+& MSA + DA \\
+\midrule
+MARBERT 
+& Large-scale Arabic Twitter corpus 
+& 128 GB 
+& MSA + wide DA \\
+\midrule
+QARiB 
+& Tweets and diverse Arabic text sources 
+& 127 GB 
+& MSA + multiple DA \\
+\midrule
+SaudiBERT 
+& Saudi forums and Twitter data 
+& 26.3 GB 
+& Saudi DA \\
+\midrule
+AraELECTRA 
+& Mixed-domain Arabic corpus (OSCAR, Wikipedia, news) 
+& 77 GB 
+& MSA + broad Arabic \\
+\bottomrule
+\end{tabularx}
+%\end{table}
+\noindent{\footnotesize{MSA: Modern Standard Arabic, DA: Dialectal Arabic.}}
+\end{table}
+
+\subsection{Experimental Setup}
+Following the preprocessing steps, the dataset was randomly split in two ways.
+First, into training and testing sets with an 80\%--20\% ratio.
+Second, into training, testing, and validation sets with 70\%, 20\%, and 10\%, respectively.
+
+\subsubsection{Traditional machine learning and deep learning models}
+\subsubsection{BERT Embeddings}
+We employed AraBERT-Twitter \citep{antoun2020arabert}, a BERT-base model pre-trained on 60 million Arabic tweets, to generate contextualized embeddings for depression detection. This model is particularly suitable for our task as it is specifically optimized for informal, dialectal Arabic text commonly found on social media platforms where mental health discussions occur.
+
+Each text sample was tokenized with a maximum sequence length of 128 tokens and processed through the model's 12-layer transformer architecture. We extracted the 768-dimensional [CLS] token embedding from the final hidden layer as a fixed-length vector representation, capturing semantic and syntactic features relevant to depression detection. The model weights remained frozen during extraction to preserve the linguistic knowledge of Arabic social media discourse acquired during pre-training. Table \ref{tab:arabert_specs} presents the complete model specifications.
+
+\begin{table}[ht]
+\centering
+\caption{AraBERT-Twitter Model Specifications}
+\label{tab:arabert_specs}
+\begin{tabular}{ll}
+\hline
+\textbf{Specification} & \textbf{Value} \\
+\hline
+Model & AraBERT-Twitter (bert-base-arabertv02-twitter) \\
+Architecture & BERT-base \\
+Embedding Dimension & 768 \\
+Layers & 12 \\
+Attention Heads & 12 \\
+Parameters & $\sim$110M \\
+Pre-training Corpus & 60M Arabic tweets \\
+Max Sequence Length & 128 tokens \\
+Tokenization & WordPiece \\
+Embedding Source & [CLS] token (final layer) \\
+Fine-tuning Strategy & Frozen weights \\
+\hline
+\end{tabular}
+\end{table}
+\subsubsection{BERT Models}
+
+All models were trained under an identical experimental protocol to ensure fair comparison. 
+Input sequences were tokenized using the corresponding model tokenizer, padded or truncated 
+to a fixed maximum length of 256 tokens to accommodate the longer texts present in the 
+CairoDep dataset. Class imbalance in the training data was addressed through weighted 
+cross-entropy loss, with weights computed from the training labels. Training employed the 
+AdamW optimizer with L2 regularization (weight decay = 0.01), a linear learning rate 
+scheduler with a 10\% warmup ratio, gradient clipping (max norm = 1.0), and automatic 
+mixed precision to improve computational efficiency. Early stopping based on training loss 
+was applied with a patience of 3 epochs and a minimum improvement threshold of 0.001 to 
+prevent overfitting, and the best-performing checkpoint was retained for final evaluation.
+
+The hyperparameters used across all models are summarized in Table~\ref{tab:bert_hyperparams}.
+
+\begin{table}[ht]
+\caption{Hyperparameters used for fine-tuning all pre-trained Arabic transformer models.}
+\label{tab:bert_hyperparams}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{Hyperparameter} & \textbf{Value} \\
+\midrule
+Maximum sequence length  & 256 tokens \\
+Batch size               & 24 \\
+Maximum epochs           & 15 (early stopping applied) \\
+Learning rate            & $2 \times 10^{-5}$ \\
+Optimizer                & AdamW \\
+Weight decay             & 0.01 \\
+Learning rate scheduler  & Linear decay with 10\% warmup \\
+Gradient clipping        & 1.0 (max norm) \\
+Loss function            & Weighted Cross-Entropy \\
+Dropout rate             & 0.5 \\
+Early stopping patience  & 3 epochs \\
+Min.\ improvement threshold & 0.001 \\
+Mixed-precision training & Enabled (AMP + GradScaler) \\
+Random seed              & 42 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%\subsection{Evaluation Metrics}
+\subsection{Model Evaluation}
+
+Depression detection is a text classification task in which each piece of social media text, or tweet, is classified as either \textit{Depression} or \textit{Non-depression}. It is thus a binary classification task.
+
+%We adopt four standard metrics widely used in text classification tasks to evaluate the performance of the different classification models: accuracy, precision, recall, and F1 score. 
+
+
+Based on this fact (i.e. a binary classification task), the depression detection models can be evaluated using the standard evaluation metrics. In which, four evaluation metrics were employed to measure the models’ performance: accuracy (Acc), precision (P), recall (R), and micro-F1 score. Additionally, these metrics were computed and averaged to serve as the final evaluation criterion for the model. As discussed by~ \cite{vakili2020performance, powers2020evaluation}, these metrics follow standard classification‑metric formulations. They are computed using the number of true positives (TP), true negatives (TN), false positives (FP), and false negatives (FN), defined as shown below:
+
+\begin{itemize}
+  \item \textbf{Accuracy:} The ratio of correctly classified tweets (both true positives and true negatives) to the total number of instances.
+  \begin{equation}
+    \text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}
+  \end{equation}
+
+  \item \textbf{Precision:} The proportion of correctly predicted positive observations to the total predicted positives.
+  \begin{equation}
+    \text{Precision} = \frac{TP}{TP + FP}
+  \end{equation}
+
+  \item \textbf{Recall:} The proportion of correctly predicted positive observations to all actual positives.
+  \begin{equation}
+    \text{Recall} = \frac{TP}{TP + FN}
+  \end{equation}
+
+  \item \textbf{F1-score:} The harmonic mean of Precision and Recall, providing a balanced measure.
+  \begin{equation}
+    \text{F1-score} = 2 \times \frac{\text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}
+   \end{equation}
+\end{itemize}
+
+% \begin{itemize}
+% \item	First bullet;
+% \item	Second bullet;
+% \item	Third bullet.
+% \item	Third bullet.
+% \end{itemize}
+
+\subsection{GenAI Usage} 
+\commentOH{Add some details to this subsection later!}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Results} \label{sec:results}
+
+\subsection{Traditional machine learning and deep learning models}
+
+\begin{table*}[htbp]
+\centering
+\caption{Performance comparison of traditional machine learning and deep learning models  (80-20 split) using different feature extraction methods.}
+\label{tab:advanced-results1}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{
+l
+*{12}{c}
+}
+\toprule
+\multirow{2}{*}{\textbf{Model}} &
+\multicolumn{4}{c}{\textbf{TF-IDF}} &
+\multicolumn{4}{c}{\textbf{Word2Vec}} &
+\multicolumn{4}{c}{\textbf{BERT Embeddings}} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9} \cmidrule(lr){10-13}
+& Acc. & Prec. & Rec. & F1 &
+Acc. & Prec. & Rec. & F1 &
+Acc. & Prec. & Rec. & F1 \\
+\midrule
+
+\multicolumn{13}{l}{\textit{Traditional Machine Learning Models}} \\
+\midrule
+
+Naive Bayes   & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SVM           & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+AdaBoost      & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+XGBoost       & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+LightGBM      & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+
+\midrule
+\multicolumn{13}{l}{\textit{Deep Learning Model}} \\
+\midrule
+
+Bi-LSTM       & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+
+\subsection{Arabic Bert Models}
+\begin{table*}[htbp]
+\centering
+\caption{Performance comparison of traditional machine learning and deep learning models  training on A set and test on B set using different feature extraction methods.}
+\label{tab:advanced-results}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{
+l
+*{12}{c}
+}
+\toprule
+\multirow{2}{*}{\textbf{Model}} &
+\multicolumn{4}{c}{\textbf{TF-IDF}} &
+\multicolumn{4}{c}{\textbf{Word2Vec}} &
+\multicolumn{4}{c}{\textbf{BERT Embeddings}} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9} \cmidrule(lr){10-13}
+& Acc. & Prec. & Rec. & F1 &
+Acc. & Prec. & Rec. & F1 &
+Acc. & Prec. & Rec. & F1 \\
+\midrule
+
+\multicolumn{13}{l}{\textit{Traditional Machine Learning Models}} \\
+\midrule
+
+Naive Bayes   & -- & -- & -- & -- & 0.5914 & 0.7233 & 0.6020 & 0.5328 & -- & -- & -- & -- \\
+SVM           & -- & -- & -- & -- & 0.5914 & 0.7233 & 0.6020 & 0.5328 & -- & -- & -- & -- \\
+AdaBoost      & -- & -- & -- & -- & 0.7257 & 0.7263 & 0.7246 & 0.7247 & -- & -- & -- & -- \\
+XGBoost       & -- & -- & -- & -- & 0.6993 & 0.7027 & 0.6970 & 0.6963 & -- & -- & -- & --  \\
+LightGBM      & -- & -- & -- & -- & 0.6964 & 0.7015 & 0.6937 & 0.6925 & -- & -- & -- & -- \\
+
+\midrule
+\multicolumn{13}{l}{\textit{Deep Learning Model}} \\
+\midrule
+
+Bi-LSTM       & -- & -- & -- & -- & 0.5793 & 0.5566 & 0.8944 & 0.6792 & -- & -- & -- & -- \\
+
+\bottomrule
+\end{tabularx}
+\end{table*}
+\subsection{Arabic Bert Models}
+\begin{table}[ht]
+\caption{Results on CairoDep\_clean (80\% train / 20\% test).}
+\label{tab:cairodep_clean}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\begin{tabularx}{\textwidth}{lCCCCC}
+\toprule
+\textbf{Model} & \textbf{Accuracy} & \textbf{F1 Score} & \textbf{Precision} & \textbf{Recall} & \textbf{AUC} \\
+\midrule
+AraBERT-Twitter & 0.9671 & 0.9671 & 0.9671 & 0.9671 & 0.9929 \\
+SaudiBERT       & 0.9671 & 0.9671 & 0.9672 & 0.9671 & 0.9942 \\
+MARBERT         & 0.9629 & 0.9629 & 0.9629 & 0.9629 & 0.9932 \\
+QARIB           & 0.9607 & 0.9607 & 0.9609 & 0.9607 & 0.9920 \\
+AraELECTRA      & 0.9521 & 0.9521 & 0.9524 & 0.9521 & 0.9909 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[ht]
+\caption{Results trained on CairoDep\_clean (100\%) and tested on ADT\_test (100\%).}
+\label{tab:cairodep_adt}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\begin{tabularx}{\textwidth}{lCCCCC}
+\toprule
+\textbf{Model} & \textbf{Accuracy} & \textbf{F1 Score} & \textbf{Precision} & \textbf{Recall} & \textbf{AUC} \\
+\midrule
+AraBERT-Twitter & 0.9107 & 0.9106 & 0.9129 & 0.9107 & 0.9699 \\
+MARBERT         & 0.9017 & 0.9016 & 0.9024 & 0.9017 & 0.9636 \\
+QARIB           & 0.8983 & 0.8982 & 0.9002 & 0.8983 & 0.9609 \\
+SaudiBERT       & 0.8907 & 0.8906 & 0.8914 & 0.8907 & 0.9525 \\
+AraELECTRA      & 0.8147 & 0.8144 & 0.8169 & 0.8147 & 0.8944 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Conclusions}
+\label{sec:conclusion}
+
+This section is not mandatory, but can be added to the manuscript if the discussion is unusually long or complex.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Further Details}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\vspace{6pt} 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% optional
+%\supplementary{The following supporting information can be downloaded at:  \linksupplementary{s1}, Figure S1: title; Table S1: title; Video S1: title.}
+
+% Only for journal Methods and Protocols:
+% If you wish to submit a video article, please do so with any other supplementary material.
+% \supplementary{The following supporting information can be downloaded at: \linksupplementary{s1}, Figure S1: title; Table S1: title; Video S1: title. A supporting video article is available at doi: link.}
+
+% Only used for preprtints:
+% \supplementary{The following supporting information can be downloaded at the website of this paper posted on \href{https://www.preprints.org/}{Preprints.org}.}
+
+% Only for journal Hardware:
+% If you wish to submit a video article, please do so with any other supplementary material.
+% \supplementary{The following supporting information can be downloaded at: \linksupplementary{s1}, Figure S1: title; Table S1: title; Video S1: title.\vspace{6pt}\\
+%\begin{tabularx}{\textwidth}{lll}
+%\toprule
+%\textbf{Name} & \textbf{Type} & \textbf{Description} \\
+%\midrule
+%S1 & Python script (.py) & Script of python source code used in XX \\
+%S2 & Text (.txt) & Script of modelling code used to make Figure X \\
+%S3 & Text (.txt) & Raw data from experiment X \\
+%S4 & Video (.mp4) & Video demonstrating the hardware in use \\
+%... & ... & ... \\
+%\bottomrule
+%\end{tabularx}
+%}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\authorcontributions{For research articles with several authors, a short paragraph specifying their individual contributions must be provided. The following statements should be used ``Conceptualization, X.X. and Y.Y.; methodology, X.X.; software, X.X.; validation, X.X., Y.Y. and Z.Z.; formal analysis, X.X.; investigation, X.X.; resources, X.X.; data curation, X.X.; writing---original draft preparation, X.X.; writing---review and editing, X.X.; visualization, X.X.; supervision, X.X.; project administration, X.X.; funding acquisition, Y.Y. All authors have read and agreed to the published version of the manuscript.'', please turn to the  \href{http://img.mdpi.org/data/contributor-role-instruction.pdf}{CRediT taxonomy} for the term explanation. Authorship must be limited to those who have contributed substantially to the work~reported. All authors have read and agreed to the submitted version of the manuscript.}
+%published
+
+\funding{This research has just received partial funding to cover some of the cost of the journal fees.
+%``This research received no external funding'' or ``This research was funded by NAME OF FUNDER grant number XXX.'' and  and ``The APC was funded by XXX''. Check carefully that the details given are accurate and use the standard spelling of funding agency names at \url{https://search.crossref.org/funding}, any errors may affect your future funding.
+}
+
+\institutionalreview{In this section, you should add the Institutional Review Board Statement and approval number, if relevant to your study. You might choose to exclude this statement if the study did not require ethical approval. Please note that the Editorial Office might ask you for further information. Please add “The study was conducted in accordance with the Declaration of Helsinki, and approved by the Institutional Review Board (or Ethics Committee) of NAME OF INSTITUTE (protocol code XXX and date of approval).” for studies involving humans. OR “The animal study protocol was approved by the Institutional Review Board (or Ethics Committee) of NAME OF INSTITUTE (protocol code XXX and date of approval).” for studies involving animals. OR “Ethical review and approval were waived for this study due to REASON (please provide a detailed justification).” OR “Not applicable” for studies not involving humans or animals.}
+
+%\informedconsent{Any research article describing a study involving humans should contain this statement. Please add ``Informed consent was obtained from all subjects involved in the study.'' OR ``Patient consent was waived due to REASON (please provide a detailed justification).'' OR ``Not applicable'' for studies not involving humans. You might also choose to exclude this statement if the study did not involve humans.}
+
+\dataavailability{The data presented in this study is basically train-test split taken from the ``Arabic Depression Tweets Dataset''. It is  available upon request from the 
+corresponding author .} 
+
+% Only for journal Drones
+%\durcstatement{Current research is limited to the [please insert a specific academic field, e.g., XXX], which is beneficial [share benefits and/or primary use] and does not pose a threat to public health or national security. Authors acknowledge the dual-use potential of the research involving xxx and confirm that all necessary precautions have been taken to prevent potential misuse. As an ethical responsibility, authors strictly adhere to relevant national and international laws about DURC. Authors advocate for responsible deployment, ethical considerations, regulatory compliance, and transparent reporting to mitigate misuse risks and foster beneficial outcomes.}
+
+% Only for journal Nursing Reports
+%\publicinvolvement{Please describe how the public (patients, consumers, carers) were involved in the research. Consider reporting against the GRIPP2 (Guidance for Reporting Involvement of Patients and the Public) checklist. If the public were not involved in any aspect of the research add: ``No public involvement in any aspect of this research''.}
+%
+%% Only for journal Nursing Reports
+%\guidelinesstandards{Please add a statement indicating which reporting guideline was used when drafting the report. For example, ``This manuscript was drafted against the XXX (the full name of reporting guidelines and citation) for XXX (type of research) research''. A complete list of reporting guidelines can be accessed via the equator network: \url{https://www.equator-network.org/}.}
+%
+%% Only for journal Nursing Reports
+%\useofartificialintelligence{Please describe in detail any and all uses of artificial intelligence (AI) or AI-assisted tools used in the preparation of the manuscript. This may include, but is not limited to, language translation, language editing and grammar, or generating text. Alternatively, please state that “AI or AI-assisted tools were not used in drafting any aspect of this manuscript”.}
+
+\acknowledgments{In this section you can acknowledge any support given which is not covered by the author contribution or funding sections. This may include administrative and technical support, or donations in kind (e.g., materials used for experiments). Where GenAI has been used for purposes such as generating text, data, or graphics, or for study design, data collection, analysis, or interpretation of data, please add “During the preparation of this manuscript/study, the author(s) used [tool name, version information] for the purposes of [description of use]. The authors have reviewed and edited the output and take full responsibility for the content of this publication.”}
+
+\conflictsofinterest{The authors declare no conflicts of interest.} 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Optional
+
+%% Only for journal Encyclopedia
+%\entrylink{The Link to this entry published on the encyclopedia platform.}
+
+\abbreviations{Abbreviations}{
+The following abbreviations are used in this manuscript:
+\\
+
+\noindent 
+\begin{tabular}{@{}ll}
+MDPI & Multidisciplinary Digital Publishing Institute\\
+% DOAJ & Directory of open access journals\\
+% TLA & Three letter acronym\\
+% LD & Linear dichroism
+\end{tabular}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Optional
+\appendixtitles{no} % Leave argument "no" if all appendix headings stay EMPTY (then no dot is printed after "Appendix A"). If the appendix sections contain a heading then change the argument to "yes".
+
+%%%%%%%%%%%%%%%%%%%%% Commented out by OH %%%%%%%%%%%%%%%%%%%%%
+% \appendixstart
+% \appendix
+% \section[\appendixname~\thesection]{}
+% \subsection[\appendixname~\thesubsection]{}
+% The appendix is an optional section that can contain details and data supplemental to the main text---for example, explanations of experimental details that would disrupt the flow of the main text but nonetheless remain crucial to understanding and reproducing the research shown; figures of replicates for experiments of which representative data are shown in the main text can be added here if brief, or as Supplementary Data. Mathematical proofs of results not central to the paper can be added as an appendix.
+
+% \begin{table}[H] 
+% \caption{This is a table caption.\label{tab5}}
+% %\newcolumntype{C}{>{\centering\arraybackslash}X}
+% \begin{tabularx}{\textwidth}{CCC}
+% \toprule
+% \textbf{Title 1}	& \textbf{Title 2}	& \textbf{Title 3}\\
+% \midrule
+% Entry 1		& Data			& Data\\
+% Entry 2		& Data			& Data\\
+% \bottomrule
+% \end{tabularx}
+% \end{table}
+
+% \section[\appendixname~\thesection]{}
+% All appendix sections must be cited in the main text. In the appendices, Figures, Tables, etc. should be labeled, starting with ``A''---e.g., Figure A1, Figure A2, etc.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\isPreprints{}{% This command is only used for ``preprints''.
+\begin{adjustwidth}{-\extralength}{0cm}
+%} % If the paper is ``preprints'', please uncomment this parenthesis.
+%\printendnotes[custom] % Un-comment to print a list of endnotes
+
+\reftitle{References}
+
+% Please provide either the correct journal abbreviation (e.g. according to the “List of Title Word Abbreviations” http://www.issn.org/services/online-services/access-to-the-ltwa/) or the full name of the journal.
+% Citations and References in Supplementary files are permitted provided that they also appear in the reference list here. 
+
+%=====================================
+% References, variant A: external bibliography
+% In Use!
+%=====================================
+\bibliography{references}
+
+%=====================================
+% References, variant B: internal bibliography
+% Not In Use (Commente Out)!
+%=====================================
+
+% ACS format
+% \isAPAandChicago{}{%
+% \begin{thebibliography}{999}
+% % Reference 1
+% \bibitem[Author1(year)]{ref-journal}
+% Author~1, T. The title of the cited article. {\em Journal Abbreviation} {\bf 2008}, {\em 10}, 142--149.
+% % Reference 2
+% \bibitem[Author2(year)]{ref-book1}
+% Author~2, L. The title of the cited contribution. In {\em The Book Title}; Editor 1, F., Editor 2, A., Eds.; Publishing House: City, Country, 2007; pp. 32--58.
+% % Reference 3
+% \bibitem[Author1 and Author2 (year)]{ref-book2}
+% Author 1, A.; Author 2, B. \textit{Book Title}, 3rd ed.; Publisher: Publisher Location, Country, 2008; pp. 154--196.
+% % Reference 4
+% \bibitem[Author4(year)]{ref-unpublish}
+% Author 1, A.B.; Author 2, C. Title of Unpublished Work. \textit{Abbreviated Journal Name} year, \textit{phrase indicating stage of publication (submitted; accepted; in press)}.
+% % Reference 5
+% \bibitem[Author8(year)]{ref-url}
+% Title of Site. Available online: URL (accessed on Day Month Year).
+% % Reference 6
+% \bibitem[Author6(year)]{ref-proceeding}
+% Author 1, A.B.; Author 2, C.D.; Author 3, E.F. Title of presentation. In Proceedings of the Name of the Conference, Location of Conference, Country, Date of Conference (Day Month Year); Abstract Number (optional), Pagination (optional).
+% % Reference 7
+% \bibitem[Author7(year)]{ref-thesis}
+% Author 1, A.B. Title of Thesis. Level of Thesis, Degree-Granting University, Location of University, Date of Completion.
+% \end{thebibliography}
+%}
+
+% Chicago format (Used for journal: arts, genealogy, histories, humanities, jintelligence, laws, literature, religions, risks, socsci)
+\isChicagoStyle{%
+\begin{thebibliography}{999}
+% Reference 1
+\bibitem[Aranceta-Bartrina(1999a)]{ref-journal}
+Aranceta-Bartrina, Javier. 1999a. Title of the cited article. \textit{Journal Title} 6: 100--10.
+% Reference 2
+\bibitem[Aranceta-Bartrina(1999b)]{ref-book1}
+Aranceta-Bartrina, Javier. 1999b. Title of the chapter. In \textit{Book Title}, 2nd ed. Edited by Editor 1 and Editor 2. Publication place: Publisher, vol. 3, pp. 54–96.
+% Reference 3
+\bibitem[Baranwal and Munteanu {[1921]}(1955)]{ref-book2}
+Baranwal, Ajay K., and Costea Munteanu. 1955. \textit{Book Title}. Publication place: Publisher, pp. 154--96. First published 1921 (op-tional).
+% Reference 4
+\bibitem[Berry and Smith(1999)]{ref-thesis}
+Berry, Evan, and Amy M. Smith. 1999. Title of Thesis. Level of Thesis, Degree-Granting University, City, Country. Identifi-cation information (if available).
+% Reference 5
+\bibitem[Cojocaru et al.(1999)]{ref-unpublish}
+Cojocaru, Ludmila, Dragos Constatin Sanda, and Eun Kyeong Yun. 1999. Title of Unpublished Work. \textit{Journal Title}, phrase indicating stage of publication.
+% Reference 6
+\bibitem[Driver et al.(2000)]{ref-proceeding}
+Driver, John P., Steffen Rohrs, and Sean Meighoo. 2000. Title of Presentation. In \textit{Title of the Collected Work} (if available). Paper presented at Name of the Conference, Location of Conference, Date of Conference.
+% Reference 7
+\bibitem[Harwood(2008)]{ref-url}
+Harwood, John. 2008. Title of the cited article. Available online: URL (accessed on Day Month Year).
+\end{thebibliography}
+}{}
+
+% APA format (Used for journal: admsci, behavsci, businesses, econometrics, economies, education, ejihpe, games, humans, ijfs, journalmedia, jrfm, languages, psycholint, publications, tourismhosp, youth)
+\isAPAStyle{%
+\begin{thebibliography}{999}
+% Reference 1
+\bibitem[\protect\citeauthoryear{Azikiwe \BBA\ Bello}{{2020a}}]{ref-journal}
+Azikiwe, H., \& Bello, A. (2020a). Title of the cited article. \textit{Journal Title}, \textit{Volume}(Issue), 
+Firstpage--Lastpage/Article Number.
+% Reference 2
+\bibitem[\protect\citeauthoryear{Azikiwe \BBA\ Bello}{{2020b}}]{ref-book1}
+Azikiwe, H., \& Bello, A. (2020b). \textit{Book title}. Publisher Name.
+% Reference 3
+\bibitem[Davison(1623/2019)]{ref-book2}
+Davison, T. E. (2019). Title of the book chapter. In A. A. Editor (Ed.), \textit{Title of the book: Subtitle} 
+(pp. Firstpage--Lastpage). Publisher Name. (Original work published 1623) (Optional).
+% Reference 4
+\bibitem[Fistek et al.(2017)]{ref-proceeding}
+Fistek, A., Jester, E., \& Sonnenberg, K. (2017, Month Day). Title of contribution [Type of contribution]. Conference Name, Conference City, Conference Country.
+% Reference 5
+\bibitem[Hutcheson(2012)]{ref-thesis}
+Hutcheson, V. H. (2012). \textit{Title of the thesis} [XX Thesis, Name of Institution Awarding the Degree].
+% Reference 6
+\bibitem[Lippincott \& Poindexter(2019)]{ref-unpublish}
+Lippincott, T., \& Poindexter, E. K. (2019). \textit{Title of the unpublished manuscript} [Unpublished manuscript/Manuscript in prepara-tion/Manuscript submitted for publication]. Department Name, Institution Name.
+% Reference 7
+\bibitem[Harwood(2008)]{ref-url}
+Harwood, J. (2008). \textit{Title of the cited article}. Available online: URL (accessed on Day Month Year).
+\end{thebibliography}
+}{}
+
+% If authors have biography, please use the format below
+%\section*{Short Biography of Authors}
+%\bio
+%{\raisebox{-0.35cm}{\includegraphics[width=3.5cm,height=5.3cm,clip,keepaspectratio]{Definitions/author1.pdf}}}
+%{\textbf{Firstname Lastname} Biography of first author}
+%
+%\bio
+%{\raisebox{-0.35cm}{\includegraphics[width=3.5cm,height=5.3cm,clip,keepaspectratio]{Definitions/author2.jpg}}}
+%{\textbf{Firstname Lastname} Biography of second author}
+
+% For the MDPI journals use author-date citation, please follow the formatting guidelines on http://www.mdpi.com/authors/references
+% To cite two works by the same author: \citeauthor{ref-journal-1a} (\citeyear{ref-journal-1a}, \citeyear{ref-journal-1b}). This produces: Whittaker (1967, 1975)
+% To cite two works by the same author with specific pages: \citeauthor{ref-journal-3a} (\citeyear{ref-journal-3a}, p. 328; \citeyear{ref-journal-3b}, p.475). This produces: Wong (1999, p. 328; 2000, p. 475)
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% for journal Sci
+%\reviewreports{\\
+%Reviewer 1 comments and authors’ response\\
+%Reviewer 2 comments and authors’ response\\
+%Reviewer 3 comments and authors’ response
+%}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\PublishersNote{}
+%\isPreprints{}{% This command is only used for ``preprints''.
+\end{adjustwidth}
+%} % If the paper is ``preprints'', please uncomment this parenthesis.
+\end{document}
+
