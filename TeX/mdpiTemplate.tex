@@ -2,7 +2,7 @@
 %  For support, please attach all files needed for compiling as well as the log file, and specify your operating system, LaTeX version, and LaTeX editor.
 
 %=================================================================
-\documentclass[journal,article,submit,pdftex,moreauthors]{Definitions/mdpi} 
+\documentclass[make,article,submit,pdftex,moreauthors]{Definitions/mdpi} 
 \usepackage{comment}
 %\documentclass[preprints,article,submit,pdftex,moreauthors]{Definitions/mdpi} 
 % For posting an early version of this manuscript as a preprint, you may use "preprints" as the journal. Changing "submit" to "accept" before posting will remove line numbers.
@@ -78,21 +78,22 @@
 
 %=================================================================
 % Full title of the paper (Capitalized)
-\Title{Arabic Sentiment Analysis at Scale: Benchmarking Classical Machine Learning, Deep Learning, and Generative AI Models}
+%\Title{Arabic Sentiment Analysis at Scale: Benchmarking Classical Machine Learning, Deep Learning, and Generative AI Models}
+\Title{Sentiment Analysis at Scale: A Comprehensive Benchmark of Classical Machine Learning, Deep Learning, Transformer, and Generative AI Models}
 
 % MDPI internal command: Title for citation in the left column
-\TitleCitation{Arabic Sentiment Analysis at Scale%: Benchmarking Classical Machine Learning, Deep Learning, and Generative AI Models
-}
+\TitleCitation{Sentiment Analysis at Scale: A Comprehensive Benchmark of Classical Machine Learning, Deep Learning, Transformer, and Generative AI Models}
 
 % Author Orcid ID: enter ID or remove command
-\newcommand{\orcidauthorA}{0009-0008-1535-4238} % Add \orcidA{} behind the author's name
-%\newcommand{\orcidauthorB}{0000-0000-0000-000X} % Add \orcidB{} behind the author's name
-\newcommand{\orcidauthorB}{0000-0000-0000-000X}
+%\newcommand{\orcidauthorA}{0009-0008-1535-4238} % Add \orcidA{} behind the author's name
+%\newcommand{\orcidauthorB}{0000-0000-0000-000X}
 
 % Authors, for the paper (add full first names) https://orcid.org/0009-0008-1535-4238
 %\Author{Osama Hamed$^{1, }$*\orcidA{} and  $^{2,}$*\orcidB{}}
 
-\Author{Osama Hamed$^{1,\dagger,}$*, Tasnim Zayet$^{2}$, and Tasneem Duridi$^{3}$}
+%TODO:
+%\Author{Osama Hamed$^{1,2,}$*, Tasnim Zayet$^{3}$, Tasneem Duridi$^{4}$, Mohammed Amer $^{5}$, and Ghaleb Natour $^{6}$}
+\Author{Osama Hamed$^{1,2,}$*, Tasnim Zayet$^{3}$, Tasneem Duridi$^{4}$}
 
 %\longauthorlist{yes}
 
@@ -111,23 +112,27 @@
 % If this is a ACS style journal (Except for the above Chicago and APA journals, all others are in the ACS format): 
 % Lastname, F.; Lastname, F.; Lastname, F.
 \isAPAStyle{%
-       \AuthorCitation{Lastname, F., Lastname, F., \& Lastname, F.}
+       \AuthorCitation{Hamed, O., Zayet, T., Duridi, T.}
          }{%
         \isChicagoStyle{%
-        \AuthorCitation{Firstname Lastname, Firstname Lastname, and Firstname Lastname.}
+        \AuthorCitation{Osama Hamed, Tasnim Zayet, Tasneem Duridi}
         }{
-        \AuthorCitation{Hamed, O; Zayet, T.; Duridi, T.}
+        \AuthorCitation{Hamed, O.; Zayet, T.; Duridi, T.}
         }
 }
 
 % Affiliations / Addresses (Add [1] after \address if there is only one affiliation.)
 \address{%
-$^{1}$ \quad Department of Computer System Engineering, Palestine Technical University – Kadoorie, Tulkarm, West Bank, Palestine\\
-$^{2}$ \quad Department of Computer Science, Birzeit University, Birzeit, West Bank, Palestine; tzayet@birzeit.edu \\
-$^{3}$ \quad Department of Computer Science, Palestine Technical University – Kadoorie, Tulkarm, West Bank, Palestine; tasneem.duridi@ptuk.edu.ps}
+$^{1}$ \quad Institute of Technology and Engineering, Forschungszentrum Jülich, Jülich, Germany; o.hamed@fz-juelich.de \\
+$^{2}$ \quad Department of Computer System Engineering, Palestine Technical University – Kadoorie, Tulkarm, Palestine; osama.hamed@ptuk.edu.ps \\
+$^{3}$ \quad Department of Computer Science, Birzeit University, Birzeit, Palestine; tzayet@birzeit.edu \\
+$^{4}$ \quad Department of Computer Science, Palestine Technical University – Kadoorie, Tulkarm, Palestine; tasneem.duridi@ptuk.edu.ps \\
+%$^{5}$ \quad Department of Mechanical Engineering, Palestine Technical University – Kadoorie, Tulkarm, Palestine; mohammed.amer@pruk.edu.ps \\
+%$^{6}$ \quad Institute of Technology and Engineering, Forschungszentrum Jülich, Jülich, Germany; g.natour@fz-juelich.de
+}
 % Contact information of the corresponding author
-\firstnote{Current address: Institute of Technology and Engineering, Forschungszentrum Jülich, Jülich, Germany.}
-\corres{Correspondence: osama.hamed@ptuk.edu.ps; o.hamed@fz-juelich.de;}
+%\firstnote{Current address: Institute of Technology and Engineering, Forschungszentrum Jülich, Jülich, Germany.}
+\corres{Correspondence: o.hamed@fz-juelich.de;}
 
 % Current address and/or shared authorship
 %\firstnote{Current address: Affiliation.}  
@@ -209,18 +214,14 @@ Arabic sentiment analysis comes with several challenges stemming from the langua
 \section{Introduction}
 \label{sec:introduction}
 
-Sentiment analysis (SA), a fundamental branch of Natural Language Processing (NLP), 
-has gained considerable attention as digital communication platforms become increasingly central to everyday life. In the case of Arabic, sentiment analysis presents distinct challenges due to the language's complex sentence structures, rich morphological system, and wide variety of dialects and registers~\cite{alharbi2025}. Social media activity on platforms such as X (formerly Twitter) has produced vast amounts of Arabic content, often written in dialectal or colloquial forms. Reliable Arabic sentiment analysis is therefore essential for a broad range of applications, spanning business intelligence, political system evaluation, healthcare analysis, and public opinion tracking~\cite{jannani2025}.
+As digital platforms for communication have become ubiquitous in our daily lives, sentiment analysis (SA), a crucial subfield of Natural Language Processing (NLP),
+has attracted much research attention. The problem with performing sentiment analysis on Arabic is that it has complicated sentence structures, a highly developed morphology, and a large number of dialects and registers~\cite{alharbi2025}. X (previously Twitter) has seen extensive social media usage which has led to a huge amount of Arabic text that was written in the form of dialectic or colloquial Arabic. Sentiment analysis of Arabic is critical for numerous applications including business intelligence, politics, healthcare, and public opinion analysis~\cite{jannani2025}.
 
-While numerous approaches have been developed for sentiment analysis, early research 
-contributions largely concentrated on English~\cite{iqbal2022}. The lack of high-quality annotated Arabic datasets, combined with the language's linguistic diversity, limits the effectiveness of many conventional machine learning techniques. Classical methods such as Logistic Regression (LR), Na\"{i}ve Bayes (NB), and Support Vector Machines (SVM) offer a solid baseline but often struggle to capture the complex semantic and contextual relationships inherent in Arabic text~\cite{fraile2025}.
+Although several different approaches have been proposed for sentiment analysis, most of the contributions made in early work in this domain were limited to the English language~\cite{iqbal2022}. Due to the shortage of good quality annotated corpora in Arabic, along with the richness of the language, the performance of most of the traditional machine learning approaches is hindered by the complexity of the task~\cite{fraile2025}.
 
-The recent emergence of deep learning and pre-trained language models has significantly advanced sentiment classification for Arabic text. Approaches such as Long Short-Term Memory (LSTM) networks and Convolutional Neural Networks (CNNs) have demonstrated strong capacity to handle the sequential and hierarchical characteristics of Arabic text~\cite{chang2024}. More recently, transformer-based models---including AraBERT, MARBERT, and CAMeLBERT---have pushed the state of the art further by leveraging large-scale pretraining and self-attention mechanisms~\cite{sarker2022, khurma2022}. Generative AI models, such as the Text-to-Text Transfer Transformer (T5), have also shown competitive performance in capturing subtle linguistic nuances for sentiment classification~\cite{ilieva2023}.
+Deep learning and pre-trained language models have recently emerged and have shown significant improvements on the sentiment classification task for Arabic text. Techniques such as Long Short-Term Memory (LSTM) networks and Convolutional Neural Networks (CNNs) have shown great capability in dealing with the sequential and hierarchical properties of Arabic text~\cite{chang2024}. More recently, transformer-based models---including AraBERT, MARBERT, and CAMeLBERT---have pushed the state of the art further by leveraging large-scale pretraining and self-attention mechanisms~\cite{sarker2022, khurma2022}.  Generative AI models such as Text-to-Text Transfer Transformer (T5) have been shown to perform competitively in capturing subtle linguistic nuances for sentiment classification~\cite{ilieva2023}.
 
-Despite these advances, a comprehensive and systematic comparison across classical 
-machine learning, deep learning, transformer-based, and generative AI approaches for 
-Arabic sentiment analysis remains lacking. Many prior comparative studies rely on 
-different datasets with varying sizes and label distributions, making direct comparison difficult. To address this gap, this study provides a unified evaluation of all five model families on a single consistent benchmark: the Arabic Jordanian General Tweets (AJGT) corpus~\cite{alomari2017}. All models are evaluated under identical experimental conditions using standard metrics including accuracy, precision, recall, and F1-score. Additionally, to improve computational efficiency without sacrificing accuracy, this study applies Low-Rank Adaptation (LoRA)~\cite{hu2022lora} to the best-performing model---constituting, to the best of our knowledge, the first application of LoRA to MARBERT for Arabic dialect sentiment classification on the AJGT benchmark.
+However, despite these advancements, no systematic comparison between classical machine learning, deep learning, transformers, and generative artificial intelligence-based approaches for Arabic sentiment analysis has been made yet. Most of the past comparative studies have used different data sets that vary in size and label distribution. To fill the gap, we make a joint comparison of all five approaches to one same dataset: Arabic Jordanian General Tweets (AJGT)~\cite{alomari2017}. All models are compared under the same experimental conditions and the same set of metrics, such as accuracy, precision, recall, and F1-score. In addition, to increase efficiency while maintaining the level of accuracy, we use Low-Rank Adaptation (LoRA)~\cite{hu2022lora} to the best performing model—first time ever applied to MARBERT on the AJGT benchmark.
 
 The remainder of this paper is organized as follows. Section~\ref{sec:related_work} reviews related work on Arabic sentiment analysis across different modeling paradigms. Section~\ref{sec:dataset} describes the dataset and preprocessing pipeline. Section~\ref{sec:methodology} overviews the machine learning algorithms 
 and experimental configuration. Section~\ref{sec:results} presents and compares the empirical results across all model families. Section~\ref{sec:discussion} discusses the key findings, and Section~\ref{sec:conclusion} concludes the paper with final remarks and directions for future research.
@@ -228,14 +229,13 @@ and experimental configuration. Section~\ref{sec:results} presents and compares 
 The main contributions of this paper are summarized as follows:
 
 \begin{itemize}
-    \item We present a comprehensive and unified benchmark evaluation of five model families: classical machine learning, ensemble learning, deep learning, transformer-based models, and generative AI. All models were evaluated under identical experimental conditions on the AJGT corpus~\cite{alomari2017}.
+    \item First, We present a comprehensive and unified benchmark evaluation of five model families: classical machine learning, ensemble learning, deep learning, transformer-based models, and generative AI. All models were evaluated under identical experimental conditions on the AJGT corpus~\cite{alomari2017}.
 
-    \item We demonstrate that transformer-based models, particularly MARBERT, significantly outperform classical and deep learning approaches on informal dialectal Arabic text. MARBERT achieved an F1-score of 93.33\%.
+   \item We show that transformer-based methods, especially MARBERT, surpass classical and DL-based approaches when dealing with informal dialectal Arabic text. The highest F1-score achieved by MARBERT is 93.33\%.
 
-    \item •	We apply Low-Rank Adaptation (LoRA) to MARBERT \cite{hu2022lora}. To the best of our knowledge, this is the first application of LoRA to MARBERT for Arabic dialect sentiment classification on the AJGT benchmark, achieving an F1-score of 
-    93.88\% while updating only 36\% of the model's parameters.
+    \item We introduce LoRA on MARBERT \cite{hu2022lora}. As far as we know, this work is the first instance of applying LoRA on MARBERT for Arabic dialect sentiment classification on AJGT benchmark, with an F1-score of 93.88\% when fine-tuning only 36\% of the model's parameters.
 
-    \item We provide an in-depth error analysis, identifying key failure modes, including sarcasm, negation handling, dialectal expressions, and context-deficient inputs. This analysis offers actionable insights into future Arabic NLP research.
+    \item An error analysis is also carried out in which the main failure cases (sarcasm, negation, dialect expressions, and contextless inputs) are discussed.
 \end{itemize}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -247,24 +247,8 @@ The main contributions of this paper are summarized as follows:
 \label{sec:related_work}
 
 \noindent
-The rapid growth of user-generated Arabic content on social media platforms 
-such as X (formerly Twitter) has driven sustained research interest in Arabic 
-Sentiment Analysis (ASA)~\cite{alharbi2025,jannani2025}. Arabic presents 
-distinctive computational challenges that go well beyond those encountered in 
-high-resource languages such as English: an agglutinative morphological system 
-in which a single root can generate dozens of surface forms~\cite{guellil2021arabic}, 
-flexible word order, widespread lexical ambiguity~\cite{el2013open}, and a 
-pronounced gap between formal Modern Standard Arabic (MSA) and the colloquial 
-dialectal registers that dominate online communication~\cite{abdul2021arbert,
-alharbi2025}. Cultural nuances, including indirect sentiment expression and 
-formulaic religious phrases, further complicate automated polarity 
-inference~\cite{jannani2025topic,el2013open}. These properties collectively 
-limit the direct transfer of NLP tools built for other languages and motivate 
-the development of Arabic-specific models and evaluation 
-frameworks~\cite{iqbal2022,alharbi2025}. The sections below trace the evolution 
-of ASA methods across the paradigms evaluated in this study, from classical 
-statistical classifiers through to contemporary generative language models.
-
+The interest in Arabic Sentiment Analysis (ASA) has expanded due to increased user-generated Arabic content in social media, especially X (Twitter/Formerly) ~\cite{alharbi2025,jannani2025}. There are many issues with the Arabic language not proven in the English language which are very complex in regards to Sentiment Analysis. These include the agglutinative morphological system where one root can lead to dozens of surface forms ~\cite{guellil2021arabic}, flexible word order, widespread lexical ambiguity, and a gap between Modern Standard Arabic and the dialects which can make communication on social media very complex and prove to have great challenges as well ~\cite{el2013open}. These challenges all come together to make the task of building frameworks and custom models for the Arabic language a necessity, as developing frameworks for advanced languages such as English cannot be directly applied to the Arabic language ~\cite{abdul2021arbert,
+iqbal2022,alharbi2025}. The following sections will continue discussing the challenges and the ASA techniques that have been used from classical statistical techniques to the latest models in language generation techniques.
 \vspace{6pt}
 
 % ------------------------------------------------------------
@@ -273,30 +257,22 @@ statistical classifiers through to contemporary generative language models.
 % ------------------------------------------------------------
 
 \noindent
-Early Arabic sentiment analysis research relied primarily on supervised learning 
-models built upon manually crafted feature representations. Algorithms such as 
-Logistic Regression (LR), Naive Bayes (NB), and Support Vector Machines (SVM) 
-were widely adopted for their computational efficiency and 
-interpretability~\cite{fraile2025,alomari2017}. Feature representations were 
-typically derived from statistical weighting schemes, including Term 
-Frequency--Inverse Document Frequency (TF--IDF), bag-of-words models, and 
-character or $n$-gram features~\cite{fraile2025,laifa2023}. Sentiment lexicons 
-such as ArSenL~\cite{badaro2014large} --- a large-scale Arabic resource 
-comprising over 157{,}000 labelled synsets derived from cross-linked Arabic and 
-English WordNets --- were also incorporated as auxiliary features to improve 
-polarity discrimination.
+Early research efforts on Arabic sentiment analysis mainly focused on supervised 
+learning approaches that depended on handcrafted feature representations. LR, NB, 
+and SVM have been extensively used owing to their efficiency and interpretability ~\cite{fraile2025, alomari2017}. Features were extracted using statistical weighting approaches, such as TF--IDF, bag-of-words, character or $n$-gram features~\cite{fraile2025, laifa2023}. Sentiment lexicons like 
+ArSenL~\cite{badaro2014large}, which is a large-scale Arabic resource 
+consisting of over 157{,}000 annotated synsets created by cross-linking Arabic 
+and English WordNets, were also included as additional features to enhance 
+polarity distinction.
 
 \medskip
 
 \noindent
-Although these methods achieved promising accuracy on standard 
-benchmarks~\cite{alomari2017,abdul2020}, they carry a fundamental limitation: 
-they cannot capture compositional meaning derived from word combinations and 
-fail to generalise across the orthographic and lexical variation inherent in 
-Arabic dialects~\cite{chang2024,laifa2023,abdul2020}. Empirical studies 
-consistently show significant accuracy drops when classical models are applied 
-to informal Arabic text, compared to their performance on MSA-dominated 
-benchmarks~\cite{abdul2020,alsharihi2023,laifa2023}. This shortfall directly 
+Despite the promising performance obtained on the commonly used benchmarks 
+\cite{alomari2017, abdul2020}, classical models exhibit an intrinsic 
+limitation since they cannot model the compositionality of the meaning 
+obtained through word combinations and cannot generalize over the orthography and lexicology of Arabic dialects~\cite{chang2024, laifa2023, abdul2020}. It is empirically proven that the performance decreases significantly when using classical models on informal Arabic text compared to their performance on MSA 
+benchmark~\cite{abdul2020, alsharihi2023, laifa2023}. This shortfall directly 
 motivates the inclusion of more expressive architectures in the present 
 benchmark.
 
@@ -308,16 +284,16 @@ benchmark.
 % ------------------------------------------------------------
 
 \noindent
-Ensemble learning techniques, particularly Extreme Gradient Boosting 
-(XGBoost)~\cite{chen2016xgboost} and Random Forest (RF), were introduced to 
-address some limitations of classical ML models by combining multiple base 
-classifiers to reduce bias and variance and to improve prediction stability. 
-While ensemble methods yielded modest accuracy gains over individual 
-classifiers, they continue to rely on the same shallow feature representations 
-and therefore struggle to capture the complex syntactic and semantic 
-characteristics of Arabic text~\cite{ojika2025}. This limitation motivates 
-the transition to end-to-end deep learning architectures discussed in the 
-following section.
+Ensemble learning methods, including XGBoost \cite{chen2016xgboost} 
+and Random Forest (RF), were created to compensate for some drawbacks of 
+classic ML approaches through using combinations of base classifiers to 
+reduce both bias and variance and increase the robustness of predictions.
+Although ensemble-based methods showed only slight improvements in 
+accuracy compared to single classifiers, they still depend on the same 
+shallow feature representations and fail to properly represent the 
+complex syntax and semantics of Arabic language texts 
+\cite{ojika2025}. That is why a shift towards deep learning is necessary 
+as discussed in the following section.
 
 \vspace{6pt}
 
@@ -338,39 +314,18 @@ detection.
 \medskip
 
 \noindent
-Recurrent Neural Networks (RNNs), particularly Long Short-Term Memory (LSTM) 
-networks~\cite{chang2024,laifa2023}, further advanced the field by capturing 
-sequential dependencies in Arabic text. The gating mechanism of LSTM cells 
-enables the retention of long-range contextual information, allowing models to 
-preserve sentiment cues that bag-of-words approaches 
-discard~\cite{sarker2022}. Empirical studies consistently show that LSTM-based 
-models outperform classical baselines, especially when initialised with 
-pre-trained Arabic word embeddings~\cite{abdulaziz2022,alsharihi2023}.
+Recurrent Neural Networks (RNNs), especially Long Short-Term Memory (LSTM) networks ~\cite{chang2024, laifa2023}, have made significant contributions to the 
+area by accounting for sequential relationships in Arabic text. The gating feature of LSTM neurons allows the preservation of the long-distance context, making it possible for the models to capture the sentiment features that are not considered by the bag-of-words model ~\cite{sarker2022}. Various empirical studies have shown that LSTM models are superior to classical baseline models, especially those that are pretrained using Arabic word embeddings~\cite{abdulaziz2022, alsharihi2023}.
 
 \medskip
 
 \noindent
-Hybrid architectures combining CNN and LSTM layers were subsequently proposed 
-to leverage both local pattern extraction and sequence-level 
-modelling~\cite{abdulaziz2022,alsharihi2023}. Concurrently, several studies 
-explored the integration of external linguistic resources, such as sentiment 
-lexicons, into neural pipelines, demonstrating that such auxiliary signals can 
-improve performance in low-resource settings~\cite{heikal2018sentiment}.
+In order to take use of both sequence-level modeling and local pattern extraction, hybrid architectures integrating CNN and LSTM layers were later proposed ~\cite{abdulaziz2022,alsharihi2023}. Simultaneously, a number of research investigated the incorporation of sentiment lexicons and other external language resources into neural pipelines, showing that these auxiliary signals can enhance performance in low-resource environments~\cite{heikal2018sentiment}.
 
 \medskip
 
 \noindent
-Despite these advances, deep learning models remain heavily dependent on data 
-availability. Many early studies were evaluated on a limited number of benchmark 
-datasets with little attention to cross-dialect generalisation --- a particularly 
-critical issue in Arabic, where dialectal variation significantly affects model 
-performance. Empirical evidence shows that models trained on small or 
-domain-specific datasets often fail to outperform simpler classical approaches, 
-confirming that architectural complexity does not necessarily translate into 
-better generalisation~\cite{abdul2020,alsharihi2023}. This limitation is 
-especially relevant for the AJGT benchmark used in the present study, which 
-contains only 1{,}800 tweets and thus constitutes a challenging low-resource 
-setting.
+Despite these developments, deep learning models still rely a lot on data. accessibility. Numerous early investigations were evaluated using a limited set of benchmarks. Datasets that pay little attention to cross-dialect generalization—a notably crucial problem in Arabic, where a model is greatly impacted by dialectal variance in performance. Research demonstrates that models developed on little or Domain-specific datasets frequently fall short of more straightforward classical methods, demonstrating that architectural intricacy does not always equate to improved generalization ~\cite{abdul2020,alsharihi2023}. This restriction is particularly pertinent to the AJGT benchmark used in this investigation, which comprises only 1,800 tweets, making it a difficult, low-resource environment.
 
 \vspace{6pt}
 
@@ -380,11 +335,10 @@ setting.
 % ------------------------------------------------------------
 
 \noindent
-The introduction of the self-attention mechanism~\cite{vaswani2017attention} 
-and its instantiation in the BERT architecture~\cite{devlin2019bert} transformed 
-Arabic NLP by providing a pre-training paradigm capable of acquiring deep, 
-bidirectional contextual representations from large unlabelled corpora. Three 
-Arabic-specific transformer models are evaluated in this study.
+The development of the self-attention model~\cite{vaswani2017attention}
+in combination with the BERT framework~\cite{devlin2019bert} has revolutionized Arabic NLP by creating a pre-training approach that is able to learn deep
+bidirectional contextual representations using unlabeled text data. Three Arabic
+Transformer-based models are analyzed in this study.
 
 \medskip
 
@@ -475,14 +429,13 @@ MARBERT~\cite{mubarak2021}
 & Highly robust to noisy and dialectal input; optimised for 
   user-generated content \\[6pt]
 
-CAMeLBERT~\cite{inoue2021} 
-& 2021 
-& Systematically constructed corpora with multiple variants (MSA, DA, 
-  hybrid, and full-mixture settings) 
-& Consistent performance across diverse Arabic NLP benchmarks rather 
-  than peak task-specific scores 
-& Flexible design enabling adaptation to different domains and dialect 
-  distributions \\
+CAMeLBERT~\cite{inoue2021}
+& 2021
+& Constructed corpora using different versions (MSA, DA, 
+  Hybrid, and Full Mixture scenarios)
+& Robust performance on various Arabic NLP datasets, rather than high performance 
+  on individual tasks  
+& Design flexibility that allows for use in other domains and dialect proportions \\
 
 \bottomrule
 \end{tabularx}
@@ -498,9 +451,7 @@ CAMeLBERT~\cite{inoue2021}
 \noindent
 Generative architectures have recently emerged as an alternative to 
 discriminative approaches for sentiment classification. The Text-to-Text 
-Transfer Transformer (T5)~\cite{raffel2020exploring} reformulates NLP tasks 
-as text-generation problems, enabling sentiment classification by producing 
-labels such as \textit{positive} or \textit{negative} from natural-language 
+Transfer Transformer (T5)~\cite{raffel2020exploring} reformulates NLP tasks as text-generation problems, enabling sentiment classification by producing labels such as \textit{positive} or \textit{negative} from natural-language 
 prompts. This unified framework supports zero-shot and few-shot inference and 
 facilitates transfer across diverse tasks~\cite{ilieva2023,chang2024}.
 
@@ -514,7 +465,7 @@ Arabic NLP tasks and provides a flexible text-to-text interface for sentiment
 classification. Despite these advantages, recent studies indicate that 
 generative models do not consistently outperform fine-tuned discriminative 
 transformers, particularly in low-resource 
-settings~\cite{zhang2024sentiment} --- a finding confirmed by the results 
+settings~\cite{zhang2024sentiment} a finding confirmed by the results 
 of the present study (see Section~\ref{sec:results}). Moreover, systematic 
 evaluations of Arabic generative models on sentiment benchmarks remain 
 limited~\cite{shi2025comprehensive}. The present study addresses this gap 
@@ -527,37 +478,16 @@ and transformer-based approaches.
 \subsection{Research Gap}
 \label{subsec:summary}
 % ------------------------------------------------------------
-
 \noindent
-A synthesis of the literature, summarised in Table~\ref{tab:summary}, reveals 
-two structural gaps that motivate the present study.
-
-\medskip
-
-\noindent
-The first gap is \textbf{methodological}: existing comparative studies in ASA 
-typically evaluate methods within a single paradigm --- benchmarking transformer 
-models against one another or comparing classical ML 
-approaches~\cite{alomari2017,abdul2020,abdulaziz2022,alsharihi2023} --- without 
-placing multiple paradigms under identical experimental conditions.
-
-\medskip
-
-\noindent
-The second gap is \textbf{empirical}: despite the growing success of generative 
-AI in sentiment analysis for other languages, comprehensive benchmarks that 
-evaluate Arabic generative models alongside classical, deep learning, and 
-transformer-based approaches remain scarce~\cite{shi2025comprehensive}.
-
-\medskip
-
-\noindent
-The present study addresses both gaps by evaluating all five model families 
-under unified experimental conditions on the AJGT corpus~\cite{alomari2017}. 
-Detailed contributions are listed in Section~\ref{sec:introduction}.
-
-\vspace{4pt}
-
+Table~\ref{tab:summary} summarises the literature reviewed above, and two gaps 
+stand out. The first is methodological. Comparative studies in ASA tend to stay within a single paradigm, either pitting transformer models against each other or 
+comparing classical ML approaches ~\cite{alomari2017,abdul2020,abdulaziz2022,alsharihi2023}, rather than testing multiple paradigms under the same experimental conditions.
+The second is empirical. Generative AI has shown strong results for sentiment 
+analysis in other languages, yet benchmarks that place Arabic generative models 
+alongside classical, deep learning, and transformer-based methods are still 
+rare~\cite{shi2025comprehensive}.
+This study addresses both gaps by evaluating all five model families under the 
+same experimental setup on the AJGT corpus~\cite{alomari2017}. Section ~\ref{sec:introduction} lists our contributions in detail.
 \begin{table}[H]
 \caption{Comparative overview of method families evaluated in this study.}
 \label{tab:summary}
@@ -628,14 +558,12 @@ Figure 1 illustrates the classification of machine learning techniques used for 
 \section{Methodology}
 \label{sec:methodology}
 
-This section describes the dataset, the preprocessing pipeline, the
-data-partitioning strategy, model configurations, and the evaluation
-protocol used in this study. All five model families surveyed in
-Section~\ref{sec:related_work} were evaluated under identical
-experimental conditions to ensure that observed performance differences
-reflect intrinsic architectural properties rather than variations in
-data handling or evaluation setup. The end-to-end pipeline is
-illustrated in Figure~\ref{fig:Methodology}.
+In this section, we explain the dataset we use, our data-preprocessing steps,
+the data splitting approach, our model architecture, and our evaluation procedure.
+All five categories of models discussed in Section~\ref{sec:related_work} have
+been tested under exactly the same experimental setting so that the
+difference in performance is due to their inherent architecture. Our pipeline
+is shown in Figure~\ref{fig:Methodology}.
 
 \begin{figure}[ht]
 \centering
@@ -689,6 +617,7 @@ Buckwalter transliterations, and sentiment labels.}
 \foreignlanguage{arabic}{كله رائع بجد ربنا يكرمك} &
   Everything is truly wonderful, may God bless you &
   klh rAE bjd rbna ykrmk & Positive \\[4pt]
+\midrule
 \foreignlanguage{arabic}{لسانك قذر يا قمامه} &
   Your tongue is filthy, you trash &
   lsAnk q*ir yA qmAmh & Negative \\
@@ -942,7 +871,7 @@ parameters while preserving the model's expressive capacity.Empirical studies de
 
 In the present study, the best-performing model was first identified based on validation-set metrics. LoRA was then applied exclusively 
 to the query and value projection matrices of that model's self-attention 
-layers --- the components most directly responsible for contextual 
+layers the components most directly responsible for contextual 
 representation learning. Two rank configurations were tested: $r \in 
 \{16, 32\}$, with scaling factor $\alpha = 2r$ and a fixed dropout of 
 0.2 in both cases. This targeted adaptation enables efficient domain 
@@ -1241,7 +1170,7 @@ T5 (Generative AI)              & 81.70 & 85.83 & 81.70 & 78.20     \\
 
 To provide a clearer comparison, the performance results are visualised in Figures~\ref{fig:f1_scores_comparison} and~\ref{fig:f1_scores_grouped}. 
 Figure~\ref{fig:f1_scores_comparison} shows the F1-scores achieved by each model and highlights the significant performance difference between transformer-based models and traditional ML or DL approaches. 
-Figure~\ref{fig:f1_scores_grouped} presents a grouped bar chart of F1-scores divided into three categories --- classical ML, deep learning, and transformer-based models --- clearly demonstrating the consistent superiority of transformer-based models across all comparisons.
+Figure~\ref{fig:f1_scores_grouped} presents a grouped bar chart of F1-scores divided into three categories: classical ML, deep learning, and transformer-based models, clearly demonstrating the consistent superiority of transformer-based models across all comparisons.
 
 % \begin{figure}[ht]
 % \centering
@@ -1253,16 +1182,14 @@ Figure~\ref{fig:f1_scores_grouped} presents a grouped bar chart of F1-scores div
 \begin{figure*}[ht]
     \centering
     \includegraphics[width=0.95\textwidth, height=0.28\textheight]{img/f1_scores_comparison2.png}
-    \caption{Comparison of F1-scores for sentiment classification models on the AJGT dataset. Transformer-based models (AraBERT, MARBERT, and 
-CAMeLBERT) outperforms classical ML, deep learning, and generative AI approaches. MARBERT achieves the highest overall F1-score (93.33\%, marked with a star).}
+    \caption{F1-scores for sentiment classification on AJGT. Transformer models (AraBERT, MARBERT, CAMeLBERT) outperform the classical ML, deep learning, and generative AI groups, with MARBERT scoring highest overall (93.33\%, starred).}
     \label{fig:f1_scores_comparison}
 \end{figure*}
 
 \begin{figure*}[ht]
     \centering
     \includegraphics[width=0.95\textwidth, height=0.2\textheight]{img/f1_scores_grouped_corrected.png}
-   \caption{Group-based comparison of F1-scores across four model families for Arabic sentiment analysis on the AJGT dataset. Transformer-based models (AraBERT, MARBERT, and CAMeLBERT) consistently achieve the highest F1-scores, outperforming classical ML, deep learning, and 
-generative AI approaches. The Star symbol highlights the best-performing model within each family.}
+   \caption{F1-scores by model family for Arabic sentiment analysis on AJGT. Transformer models (AraBERT, MARBERT, CAMeLBERT) outperform the classical ML, deep learning, and generative AI groups; stars mark the top model in each family.}
     \label{fig:f1_scores_grouped}
 \end{figure*}
 
@@ -1325,42 +1252,38 @@ The experimental results presented in Section~\ref{sec:results} reveal significa
 
 \subsection{Impact of Model Architecture}
 
-% \cite{hamed2024, antoun2020, mubarak2021, inoue2021}
-The superior performance of transformer-based models such as MARBERT, AraBERT, and CAMeLBERT is directly reflected by the strength of the self-attention mechanism. This mechanism is effective because it captures the long-range dependencies, contextual semantics, and morphological variations that are common in the Arabic text. Furthermore, transformers can model full-sentence structures holistically. This is unlike classical ML and DL models, which depend on static feature representations or sequential recurrence. This architectural advantage enables transformer-based models to handle the rich morphology, token concatenation, and flexible word order common in Arabic effectively \cite{hamed2024, antoun2020, mubarak2021, inoue2021}. 
 
-MARBERT’s superior performance can be attributed to its pre-training on large-scale Arabic social media data.  This data offers exposure to noisy, informal, and dialectal forms of Arabic, which are particularly prevalent in the AJGT dataset. AraBERT also achieves strong results due to its extensive pre-training on large MSA and dialectal corpora. However, its performance is slightly lower than that of MARBERT because it is less familiar with dialectal content.
+The high performance of models like MARBERT, AraBERT, and CAMeLBERT stems from the efficiency of the self-attention approach. The latter works well since it takes into account long-range dependencies, contextual meanings, and morphological differences that are typical for Arabic texts. Also, transformers can take into account full sentence structures in a holistic way. In contrast, classical ML and DL approaches need either static features or sequential recurrence. Such an architecture enables transformer-based models to work well with rich morphology, tokenization, and word order flexibility \cite{hamed2024, antoun2020, mubarak2021, inoue2021}.
+
+The high performance of MARBERT is based on its training on huge datasets of Arabic social media. Such a training allows encountering noisy, colloquial, and dialectical varieties of Arabic which are especially numerous in the AJGT dataset. At the same time, AraBERT also performs rather well because of its extensive pre-training on big MSA and dialectical corpora. However, the performance of AraBERT is not as good as that of MARBERT because it has no experience with dialectal variety.
 
 \subsection{Limitations of Classical and Deep Learning Models}
-Classical models such as NB, LR, and SVM demonstrated reasonable performance. However, they lacked the ability to capture complex syntactic structures or word dependencies, as these models rely heavily on surface-level features such as $n$-grams and TF-IDF. While these features can capture broad sentiment indicators, they fail to account for negation, sarcasm, or contextual shifts in meaning --- phenomena 
-that are frequently encountered in Arabic sentiment expressions.
+The classical models such as NB, LR, and SVM exhibited acceptable results. But they failed to capture complex syntaxes or word dependencies since classical models like NB, LR, and SVM depend greatly on shallow features such as n-grams and TF-IDF. Shallow features may be good at capturing the general sentiment of an expression but they do not consider negation, sarcasm, and context shift, aspects which are quite common when it comes to the expression of sentiments in Arabic.
 
-Deep learning models (LSTM, CNN-LSTM) underperformed significantly, achieving lower F1-scores than even classical models in the case of LSTM. This outcome is explained by the sensitivity of these architectures to training data size. Unlike English, Arabic has far fewer large-scale annotated sentiment corpora, which hinders the full training capacity of data-hungry deep learning models. Furthermore, DL models struggle to capture dialectal diversity unless exposed to very large and varied datasets~\cite{abdulaziz2022,chang2024}.
+The deep learning models performed poorly compared to classical models especially the LSTM model. The reason behind this is because of their dependence on data size for training. Unlike in English where there are numerous annotated sentiment corpora, Arabic has far fewer annotations, thus limiting the amount of training that can be done using DL algorithms. Another weakness of the DL models is their inability to capture dialects unless trained with large amounts of diverse datasets~\cite{abdulaziz2022,chang2024}.
 
 \subsection{Data Complexity and Dialectal Variation}
 
 %\cite{alsharihi2023, laifa2023}.
-The AJGT dataset includes informal expressions, dialectal terms, orthographic inconsistencies, and colloquial structures that are unique to Jordanian Arabic. Transformer models pre-trained with rich dialectal content, such as MARBERT, demonstrated greater adaptability to these complexities than other models. These results align with prior Arabic NLP literature, which indicates that dialectal sensitivity is essential for effective model performance on real-world social media datasets \cite{alsharihi2023, laifa2023}.
+Jordanian Arabic-specific colloquial structures, dialectal terminology, informal idioms, and orthographic irregularities are all included in the AJGT dataset. Compared to other models, transformer models pre-trained with rich dialectal material, like MARBERT, showed better adaptability to these complications. These findings are consistent with earlier Arabic NLP research showing that dialectal sensitivity is necessary for successful model performance on actual social media datasets \cite{alsharihi2023, laifa2023}.
 
 \subsection{Generalization and Transfer Learning Benefits}
-
-The reported results validate the importance of transfer learning for Arabic NLP tasks, where labelled datasets remain limited. Models such as AraBERT and MARBERT leverage pre-training on extensive unlabelled Arabic corpora to transfer linguistic knowledge effectively to downstream sentiment analysis tasks. This transfer learning paradigm 
-minimises data requirements for fine-tuning while delivering superior generalisation~\cite{antoun2020,mubarak2021}.
+For Arabic NLP problems, where labelled datasets are still rare, the published results confirm the value of transfer learning. Pre-training on large unlabeled Arabic corpora is used by models like AraBERT and MARBERT to efficiently transfer linguistic knowledge to subsequent sentiment analysis tasks. This transfer learning paradigm provides better generalization while requiring less data for fine-tuning~\cite{antoun2020,mubarak2021}.
 
 \subsection{Ethical Considerations}
 
-Although transformer-based models are improving in performance, ethical considerations remain relevant. These models may reflect biases present in their pre-training data, especially regarding gender, regional dialects, or sociopolitical content \cite{finkel2024llm}. Moreover, using the LLMs as a black box raises questions about transparency and interpretability, particularly in socially sensitive domains such as sentiment analysis \cite{adadi2021, ilieva2023}. As Arabic sentiment analysis continues to evolve toward real-world deployment, addressing these ethical dimensions becomes increasingly important for responsible and transparent model use.
+While there is an improvement in performance, ethical issues will still play a role. The model might have biases that were present in the pre-training data, including biases in relation to gender, regional dialects, and sociopolitical topics \cite{finkel2024llm}. Also, when LLMs are used as a black box, it brings up issues related to transparency and explainability, especially in socially sensitive areas like sentiment analysis \cite{adadi2021, ilieva2023}. This is why it is important for the evolution of Arabic sentiment analysis into practical application.
 
 
 \subsection{Computational Cost Trade-Offs}
 
-Although transformer-based models achieved superior accuracy, they require substantial computational resources for pre-training and fine-tuning, implying higher deployment costs. In contrast, classical ML models and smaller DL architectures require significantly less computational power, making them more feasible in resource-constrained environments. Model selection should therefore be guided not only by accuracy but also by the available computational infrastructure.
+While transformers produced better results in terms of accuracy, they needed more computing resources for pre-training and fine-tuning, thus resulting in greater expenses. On the contrary, classical machine learning algorithms and smaller deep learning structures need far less computing capabilities. Thus, when choosing a model, it is important to consider both its accuracy and availability of computing resources.
 
-In this context, the LoRA results reported in 
-Section~\ref{subsec:lora_results} offers a compelling middle ground. By freezing the majority of MARBERT's 164 million parameters and updating only 36\% of them, LoRA substantially reduced training cost and memory requirements relative to full fine-tuning, while simultaneously improving performance to an F1-score of 93.88\%. This demonstrates that parameter-efficient fine-tuning can effectively close the gap between 
-accuracy and computational feasibility, making high-performing Arabic transformer models more accessible to practitioners working under hardware constraints.
+In this context,  the LoRA approach presented in Section~\ref{subsec:lora_results} provides a very convincing compromise. Through the process of freezing 164 million parameters of MARBERT model and training only 36\%, LoRA considerably cut down on the costs of the process and the amount of memory used compared to full fine-tuning while also boosting the performance score to 93.88\% F1-score. This proves that parameter-efficient fine-tuning is capable of bridging the gap 
+between accuracy and possibility of performing computations.
 
 \subsection{Error Analysis}\label{Error Analysis}
-Despite MARBERT achieving an overall accuracy of 93.33\% on the held-out test set (Table~\ref{tab:results}), a qualitative error analysis was conducted on the remaining misclassified instances to better understand the model's limitations.
+Though MARBERT is accurate to the extent of 93.33\% on the held out dataset (Table~\ref{tab:results}), a qualitative analysis was carried out to see what errors were made by the model.
 
 \begin{table}[ht]
 \centering
@@ -1380,15 +1303,19 @@ Despite MARBERT achieving an overall accuracy of 93.33\% on the held-out test se
 1 & {\protect\foreignlanguage{arabic}{اكيد وراها مصلحه}} &
 Surely there is an interest behind it &
 Negative & Positive & Sarcasm / Irony \\
+\midrule
 2 & {\protect\foreignlanguage{arabic}{انا انصح انسان ان لايكذب لان الكذب مداه قصير}} &
 I advise people not to lie because lying does not last &
 Positive & Negative & Negation Handling \\
+\midrule
 3 & {\protect\foreignlanguage{arabic}{احمد الله تعالي ان اولادي لايدرسون...}} &
 I thank God that my children do not study in Jordanian schools &
 Negative & Positive & Negation + Gratitude Confusion \\
+\midrule
 4 & {\protect\foreignlanguage{arabic}{ياي ازكي الاكل}} &
 Wow, the food is very delicious &
 Positive & Negative & Dialectal Expression \\
+\midrule
 5 & {\protect\foreignlanguage{arabic}{الامتحانات}} &
 Exams &
 Negative & Positive & Context Deficiency \\
@@ -1396,9 +1323,9 @@ Negative & Positive & Context Deficiency \\
 \end{tabularx}
 \end{table}
 
-\noindent The observed misclassifications reveal consistent patterns that account for the majority of remaining errors. Sarcasm and irony represent the most challenging category, as implicit negative sentiment requires pragmatic and cultural inference beyond surface lexical cues~\cite{farha2020arabic}. Negation handling constitutes another significant source of error: in examples 2 and 3, the model fails to resolve the scope of negation particles, misinterpreting morally positive advice and critically-framed gratitude as negative and positive respectively. Dialectal and colloquial expressions further reflect a distributional mismatch between training data and real-world language use, with informal Levantine vocabulary such as {\protect\foreignlanguage{arabic}{ياي}} remaining outside the model's reliable recognition range~\cite{matrane2023systematic}. Finally, context-deficient inputs such as the single token {\protect\foreignlanguage{arabic}{الامتحانات}} (exams) reduce prediction reliability, as the model lacks sufficient signal to infer the negative connotation typically associated with exam-related stress~\cite{alayba2025arabic}.
+\noindent The identified misclassified instances show clear patterns which cover a majority of the other mistakes. In this regard, sarcasm and irony is one of the most difficult categories since the identification of the negative sentiment involves pragmatic and cultural knowledge besides the lexicon itself~\cite{farha2020arabic}. Another major source of mistake is the interpretation of negation particles. As evident in examples 2 and 3, the model is not able to correctly analyze their scope and interprets morally good suggestions and critical expressions of gratitude as negative and positive, respectively. Dialects and collocations also exhibit a distribution mismatch where informal Arabic expressions like {\protect\foreignlanguage{arabic}{ياي}} fall outside the domain of reliable recognition~\cite{matrane2023systematic}. Lastly, inputs devoid of contextual information such as the isolated instance {\protect\foreignlanguage{arabic}{الامتحانات}} (exams) make predictions less reliable since the model does not have enough information to predict the negative aspect of the stressful exams~\cite{alayba2025arabic}.
 
-\noindent These findings are consistent with the quantitative results reported in Section~\ref{sec:results} and underscore the importance of incorporating dialect-aware representations, negation-sensitive architectures, and richer contextual modeling for robust Arabic sentiment analysis.
+These results are in line with the numerical findings presented in Section \ref{sec:results} and highlight the significance of using dialect-aware representations, negation-aware architecture, and more elaborate context modeling for Arabic sentiment analysis.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %OH, TODO: Conc
 \section{Conclusions}
@@ -1407,13 +1334,11 @@ Negative & Positive & Context Deficiency \\
 This study presents a comprehensive comparative analysis of classical ML algorithms, deep learning architectures, transformer-based models, and generative AI approaches for Arabic sentiment analysis, using the AJGT corpus as a consistent benchmark. The experiments demonstrate the clear 
 superiority of transformer-based models: MARBERT and AraBERT achieved the highest F1-scores of 93.33\% and 91.66\%, respectively, reflecting their ability to capture deep contextual and dialectal nuances in Arabic text through pre-training on large-scale corpora encompassing both MSA and diverse dialectal content. The generative AraT5 model achieved an F1-score of 78.20\%, confirming that generative approaches do not yet consistently match fine-tuned discriminative transformers in low-resource settings. Applying LoRA to MARBERT with rank $r=16$ improved performance further to an F1-score of 93.88\% while updating only 36\% of the model's parameters, demonstrating that parameter-efficient fine-tuning can surpass full fine-tuning even in low-resource Arabic sentiment classification settings.
 
-These findings emphasise the vital role of transfer learning, in which pre-trained language models substantially reduce the need for large annotated datasets while achieving state-of-the-art performance --- a particularly important advantage for Arabic sentiment analysis given the scarcity of large-scale, dialect-rich annotated corpora. The results 
+These findings emphasise the vital role of transfer learning, in which pre-trained language models substantially reduce the need for large annotated datasets while achieving state-of-the-art performance, a particularly important advantage for Arabic sentiment analysis given the scarcity of large-scale, dialect-rich annotated corpora. The results 
 further validate the importance of dialect-sensitive pre-training for improving model robustness on real-world social media tasks, which are characterised by informal and non-standard language use. Beyond model 
-accuracy, this study carries several practical and ethical implications. Although transformer models are highly effective, their substantial computational requirements may restrict accessibility in resource-constrained environments. Furthermore, concerns regarding bias, interpretability, and transparency remain central when deploying these 
-models in real-world applications --- particularly for tasks involving sentiment analysis, social media analytics, and policy decision support across the Arab world.
+accuracy, this study carries several practical and ethical implications. Although transformer models are highly effective, their substantial computational requirements may restrict accessibility in resource-constrained environments. Moreover, issues of bias, interpretability, and openness are paramount for implementing these models in practical applications, especially for sentiment analysis, social media analytics, and policy decision support throughout the Arab world.
 
-Several future research directions are recommended to extend this work. Developing larger, more diverse, and dialect-balanced annotated datasets would further improve the robustness of sentiment classification models across the Arabic-speaking world. Exploring hybrid architectures that combine the interpretability of classical ML with the representational power of transformer-based models could offer more computationally efficient solutions. Incorporating Explainable AI (XAI) frameworks would enhance transparency, boost user trust, and encourage the responsible adoption of sentiment analysis techniques. Finally, systematic evaluation of model fairness and mitigation of biases embedded within pre-training corpora remains an important open challenge. Overall, this study provides a detailed empirical benchmark and meaningful insights into the rapidly evolving landscape of Arabic sentiment analysis, helping to inform both academic research and the real-world deployment of NLP solutions for 
-Arabic.
+A number of future research avenues are suggested to broaden this work. Creating larger, more varied, and dialectally balanced annotated datasets would enhance the reliability of sentiment classification models throughout the Arabic-speaking regions. Investigating hybrid architectures that merge the comprehensibility of classical machine learning with the powerful representations of transformer-based models could yield more computationally efficient solutions. Integrating Explainable AI (XAI) frameworks would increase transparency, foster user trust, and promote the responsible utilization of sentiment analysis methods. Ultimately, a systematic assessment of model fairness and the reduction of biases present in pre-training datasets remains a significant open issue. In summary, this research establishes a comprehensive empirical benchmark and valuable insights into the swiftly changing field of Arabic sentiment analysis, which aids in guiding both academic inquiry and practical applications of NLP.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \vspace{6pt} 
@@ -1446,12 +1371,13 @@ Arabic.
 %}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\authorcontributions{Conceptualization, O.H., T.Z.; methodology, O.H.; data curation, T.Z.; data preparation, O.H.; writing—original draft, O.H., T.Z.; writing the initial review, T.Z.; editing, O.H.; supervision: O.H.; Implementation of DL, AraT5 and LoRA, T.Z.; Writing—review and editing; visualization (selected figures); formal analysis (error analysis): T.D. (Tasneem Duridi).). All authors have read and agreed to the published version of the manuscript.}
+\authorcontributions{Conceptualization, O.H., T.Z.; methodology, O.H.; data curation, T.Z.; data preparation, O.H.; writing—original draft, O.H., T.Z ,T.D.; writing the initial review, T.Z ,T.D.; editing, O.H.; supervision: O.H.; Implementation of DL, AraT5 and LoRA, T.Z.; Writing—review and editing; visualization (selected figures); formal analysis (error analysis): T.D. All authors have read and agreed to the submitted version of the manuscript.}
+%published
 
 \funding{This research received no external funding.}
 
 \noindent\textbf{Generative AI Usage Disclosure.}
-During the preparation of this manuscript, the authors used generative artificial intelligence (GenAI) tools for limited and non-substantive purposes. ChatGPT was used to assist in generating visualisations presented in Figures~\ref{fig:balanced}, \ref{fig:mawqif}, and~\ref{fig:mawqif2L}, as well as for English language editing and grammar refinement. Napkin AI was used to create the preprocessing pipeline diagram shown in Figure~\ref{fig:preprocessing}. In addition, ChatGPT was consulted to assist in outlining aspects of the experimental design related to the Mawqif dataset~\cite{alturayeif2024stanceeval}.
+During the preparation of this manuscript, the authors used generative artificial intelligence (GenAI) tools for limited and non-substantive purposes. ChatGPT was used to assist in generating visualizations presented in Figures~\ref{fig:balanced}, \ref{fig:mawqif}, and~\ref{fig:mawqif2L}. Additionally, ChatGPT was used alongside DeepL for English language editing and grammar refinement. Napkin AI was used to create the preprocessing pipeline diagram shown in Figure~\ref{fig:preprocessing}. In addition, ChatGPT was consulted to assist in outlining aspects of the experimental design related to the Mawqif dataset~\cite{alturayeif2024stanceeval}.
 
 The authors confirm that all scientific content, methodology, analysis, and conclusions are their own and take full responsibility for the integrity of the work.
 
@@ -1505,7 +1431,7 @@ XGBoost & Extreme Gradient Boosting
 \appendix
 \section[\appendixname~\thesection]{}
 \subsection[\appendixname~\thesubsection]{}
-This appendix provides supplementary details that are crucial to understanding and analysing the experiments reported in this paper, including tables and figures for which only representative data are shown in the main text. In particular, the Mawqif dataset~\cite{alturayeif2022mawqif} comprises three sentiment labels 
+This appendix offers essential supplemental information necessary for comprehending and analyzing the experiments detailed in this paper, including tables and figures for which only representative data are shown in the main text. In particular, the Mawqif dataset~\cite{alturayeif2022mawqif} comprises three sentiment labels 
 (Positive, Negative, and Neutral) across 3{,}502 observations, constituting a moderately balanced distribution as illustrated in Figure~\ref{fig:mawqif}.
 
 \begin{figure}[htbp]
@@ -1541,14 +1467,14 @@ Rather than repeating the full experimental pipeline, representative results are
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=7cm]{img/mawqif_wo_neut.png}
-\caption{Class distribution of the Mawqif dataset without \textbf{Neutral} category.}
+\caption{Class distribution of the Mawqif dataset without the Neutral category.}
 \label{fig:mawqif2L}
 \end{figure}
 
 \begin{table}[H]
 %\begin{table*}[ht]
 \centering
-\caption{ Results of sentiment classification on the Mawqif dataset without \textbf{Neutral} category.}
+\caption{ Results of sentiment classification on the Mawqif dataset without the Neutral category.}
 
 \begin{tabularx}{\textwidth}{@{}lrrrr@{}}
 \toprule
@@ -1563,7 +1489,7 @@ MARBERT        & 85.00 & 85.00 & 85.00 & 85.00 \\
 \label{tab:mawqif2L}
 \end{table}
 
-After removing the \textbf{Neutral} class and correcting the split, performance dropped from a perfect score to a more realistic range of 72--85\% accuracy and 68--85\% macro F1. This confirms that the near-perfect results in the original setup were an artefact of the biased train/test split rather than genuine model capability.
+Performance fell from a perfect score to a more realistic range of 72–85\% accuracy and 68–85\% macro F1 when the Neutral class was eliminated and the split was adjusted. This demonstrates that the nearly flawless outcomes in the first configuration were not the product of true model capacity but rather an artifact of the biased train/test split.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Optional
