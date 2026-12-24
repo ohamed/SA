@@ -1,0 +1,19 @@
+{
+  "title": "Raw results for: Comparing Five Model Families for Sentiment Analysis of Arabic Tweets on the AJGT Corpus",
+  "upload_type": "dataset",
+  "description": "<p>Raw outputs of every run behind the paper <em>Comparing Five Model Families for Sentiment Analysis of Arabic Tweets on the AJGT Corpus: A Controlled Repeated Cross-Validation Benchmark and LoRA Fine-Tuning</em> (under revision).</p><p><code>results.zip</code> contains per-tweet test predictions with run metadata (<code>results/preds</code>), validation results of every tuning configuration (<code>results/tuning</code>), Python, GPU and package versions of each session (<code>results/environment</code>), and zero-shot LLM scores per tweet (<code>results/llm_cache</code>). Tweets are referred to by ID.</p><p>Unzip it in the root of the code repository, <a href=\"https://github.com/ohamed/SA\">https://github.com/ohamed/SA</a>, to regenerate the tables and figures without re-training.</p>",
+  "creators": [
+    {"name": "Hamed, Osama"},
+    {"name": "Zayet"},
+    {"name": "Duridi"},
+    {"name": "Zaidkilani"}
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": ["Arabic", "sentiment analysis", "AJGT", "tweets", "LoRA", "cross-validation", "large language models"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/ohamed/SA", "relation": "isSupplementTo"}
+  ],
+  "prereserve_doi": true
+}
