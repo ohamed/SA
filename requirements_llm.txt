@@ -1,0 +1,4 @@
+# Extra packages for 09_llm.py (4-bit loading of 7B LLMs on a T4 GPU)
+bitsandbytes>=0.45
+accelerate>=0.33
+protobuf>=7.36.1        # ALLaM tokenizer (sentencepiece) needs a protobuf runtime at least as new as transformers' generated code
