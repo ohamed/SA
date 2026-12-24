@@ -1,0 +1,2 @@
+dataset,n,n_pos,n_neg,duplicates_removed,conflicting_label_duplicates_removed,empty_removed,words_mean_text_norm,words_median_text_norm,words_total_text_norm,share_words_removed_stop_keepneg,share_words_removed_stop_all,negation_words_deleted_by_original_pipeline,tweets_with_negation_deleted,empty_after_stop_all
+AJGT,1800,900,900,0,0,0,8.96111111111111,7.0,16130,0.19714817110973337,0.16676999380037194,491,366,0
