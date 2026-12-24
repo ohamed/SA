@@ -4,6 +4,7 @@ __pycache__/
 *$py.class
 
 #img/*.png
+results/**/*.json
 *.zip
 
 # C extensions
