@@ -1,0 +1,7 @@
+variety,n,pct,ci95_low,ci95_high
+dialectal,87,58.0,50.0,65.6
+MSA,63,42.0,34.4,50.0
+marker-list sensitivity (dialectal tweets with a marker),34,39.1,,
+marker-list specificity (MSA tweets without a marker),58,92.1,,
+negative tweets among dialectal,60,,,
+positive tweets among MSA,50,,,
