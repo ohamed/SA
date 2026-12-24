@@ -4,7 +4,10 @@ __pycache__/
 *$py.class
 
 #img/*.png
-results/**/*.json
+results/preds/
+results/tuning/
+results/environment/
+results/llm_cache/
 *.zip
 
 # C extensions
