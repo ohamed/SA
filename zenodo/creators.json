@@ -1,0 +1,34 @@
+[
+  {
+    "person_or_org": {
+      "type": "personal",
+      "family_name": "Hamed",
+      "given_name": "Osama"
+    },
+    "affiliations": [{ "name": "Institute of Technology and Engineering, Forschungszentrum Jülich" }]
+  },
+  {
+    "person_or_org": {
+      "type": "personal",
+      "family_name": "Zayet",
+      "given_name": "Tasnim"
+    },
+    "affiliations": [{ "name": "Department of Computer Science, Birzeit University" }]
+  },
+  {
+    "person_or_org": {
+      "type": "personal",
+      "family_name": "Duridi",
+      "given_name": "Tasneem"
+    },
+    "affiliations": [{ "name": "Department of Computer Science, Palestine Technical University – Kadoorie" }]
+  },
+  {
+    "person_or_org": {
+      "type": "personal",
+      "family_name": "Zaidkilani",
+      "given_name": "Nadeem"
+    },
+    "affiliations": [{ "name": "Computer Science Apprenticeship Program, An-Najah National University" }]
+  }
+]

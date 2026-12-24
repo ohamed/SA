@@ -1,12 +1,12 @@
 {
-  "title": "Raw results for: Comparing Five Model Families for Sentiment Analysis of Arabic Tweets on the AJGT Corpus",
+  "title": "Arabic Tweet Sentiment Analysis on AJGT: Raw Model Outputs",
   "upload_type": "dataset",
-  "description": "<p>Raw outputs of every run behind the paper <em>Comparing Five Model Families for Sentiment Analysis of Arabic Tweets on the AJGT Corpus: A Controlled Repeated Cross-Validation Benchmark and LoRA Fine-Tuning</em> (under revision).</p><p><code>results.zip</code> contains per-tweet test predictions with run metadata (<code>results/preds</code>), validation results of every tuning configuration (<code>results/tuning</code>), Python, GPU and package versions of each session (<code>results/environment</code>), and zero-shot LLM scores per tweet (<code>results/llm_cache</code>). Tweets are referred to by ID.</p><p>Unzip it in the root of the code repository, <a href=\"https://github.com/ohamed/SA\">https://github.com/ohamed/SA</a>, to regenerate the tables and figures without re-training.</p>",
+  "description": "<p>This dataset contains the raw outputs of sentiment classification experiments on the Arabic Jordanian General Tweets (AJGT) corpus, which has 1,800 tweets (900 positive, 900 negative).</p><p>The experiments cover classical machine learning, ensemble, deep learning, transformer (including LoRA fine-tuning) and text-to-text models, as well as two large language models used by prompting. All models were evaluated on the same 15 test folds: stratified 5-fold cross-validation repeated with 3 random seeds.</p><p>The file <code>results.zip</code> contains:</p><ul><li><code>results/preds/</code>: test predictions for each tweet (tweet ID, true label, predicted label, score for the positive class), with a JSON file of metadata for each run</li><li><code>results/tuning/</code>: validation results of the hyperparameter configurations</li><li><code>results/environment/</code>: Python, GPU and package versions of the sessions used</li><li><code>results/llm_cache/</code>: zero-shot scores of the large language models for each tweet</li></ul><p>The files are in CSV, JSON and TXT format. The text of the tweets is not included; tweets are identified by ID only. The AJGT corpus was published by Alomari, ElSherif and Shaalan (2017) and is available at <a href=\"https://github.com/komari6/Arabic-twitter-corpus-AJGT\">https://github.com/komari6/Arabic-twitter-corpus-AJGT</a>.</p><p>To use the files, unzip <code>results.zip</code> in the root folder of the code repository: <a href=\"https://github.com/ohamed/SA\">https://github.com/ohamed/SA</a>. The tables and figures can then be regenerated without re-training the models.</p><p>Further details will be added when the related paper is published.</p>",
   "creators": [
-    {"name": "Hamed, Osama"},
-    {"name": "Zayet"},
-    {"name": "Duridi"},
-    {"name": "Zaidkilani"}
+    {"name": "Hamed, Osama", "affiliation": "Institute of Technology and Engineering, Forschungszentrum Jülich"},
+    {"name": "Zayet, Tasnim", "affiliation": "Department of Computer Science, Birzeit University"},
+    {"name": "Duridi, Tasneem", "affiliation": "Department of Computer Science, Palestine Technical University – Kadoorie"},
+    {"name": "Zaidkilani, Nadeem", "affiliation": "Computer Science Apprenticeship Program, An-Najah National University"}
   ],
   "access_right": "open",
   "license": "cc-by-4.0",
