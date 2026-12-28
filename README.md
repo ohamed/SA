@@ -2,7 +2,7 @@
 
 Code, data splits, per-tweet predictions and analysis scripts for the revised paper
 
-> Hamed, Zayet, Duridi and Zaidkilani. *Comparing Five Model Families for Sentiment Analysis of Arabic Tweets on the AJGT Corpus: A Controlled Repeated Cross-Validation Benchmark and LoRA Fine-Tuning.* Frontiers in Artificial Intelligence (under revision).
+> Hamed, Zayet, Duridi and Zaidkilani. *Sentiment Analysis of Arabic Tweets on the AJGT Corpus: A Repeated Cross-Validation Benchmark of Model Families and LoRA Fine-Tuning.* Frontiers in Artificial Intelligence (under revision).
 
 Archived release: <https://doi.org/10.5281/zenodo.25612300>
 
