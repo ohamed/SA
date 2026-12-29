@@ -76,7 +76,7 @@ The stopword lists are in `data/stopwords_*.txt`; the negation list is `NEGATION
 |---|---|
 | Table 5 (dialect markers) | `results/tables/T_variety_lexicon_AJGT.csv` |
 | Table 8 (grids and selection) | `config.py`, `results/tables/T_tuning_AJGT.csv` |
-| Table 9 and Figure 4 (main results, including the LLMs) | `results/tables/T_main_AJGT.csv`, `results/figures/F_main_AJGT.png` |
+| Table 9 and Figure 3 (main results, including the LLMs) | `results/tables/T_main_AJGT.csv`, `results/figures/F_main_AJGT.png` |
 | Table 10 (significance) | `results/tables/T_significance_AJGT.csv` |
 | Table 11 (LoRA) | `results/tables/T_lora_AJGT.csv`, `T_lora_vs_full_AJGT.csv` |
 | Table 12 (preprocessing) and its tests | `results/tables/T_ablation_AJGT.csv`, `T_ablation_tests_AJGT.csv` |
