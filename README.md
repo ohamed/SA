@@ -82,7 +82,7 @@ The stopword lists are in `data/stopwords_*.txt`; the negation list is `NEGATION
 | Table 12 (preprocessing) and its tests | `results/tables/T_ablation_AJGT.csv`, `T_ablation_tests_AJGT.csv` |
 | Section 4.3, tweets with negation | `results/tables/T_negation_AJGT.csv` |
 | Section 4.4, tweets with dialect markers | `results/tables/T_variety_lexicon_F1_AJGT.csv` (from `06_dialect_lexicon.py`) |
-| Table 13 (error types; coding, see `errors_AJGT_MARBERT_coded.xlsx`) | `results/tables/T_errors_AJGT.csv` |
+| Table 13 (examples of misclassified tweets) | `results/errors_AJGT_MARBERT_coded.xlsx` |
 | Language-variety sample (Section 3.1.2, 4.4) | `results/tables/T_variety_sample_AJGT.csv`, `T_variety_sample_accuracy_AJGT.csv` (from `06_dialect_lexicon.py`) |
 | LLM prompt and settings | `config.py` (`LLM`, `LLMS`), `results/llm_cache/` (zero-shot scores per tweet) |
 | Supplementary Tables S1-S3 | `T_tuning_AJGT.csv`, `T_significance_AJGT.csv`, `T_top_group_tests_AJGT.csv` |
