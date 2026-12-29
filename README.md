@@ -12,7 +12,7 @@ Every number in the tables and figures of the paper can be regenerated with `pyt
 
 * **Data:** AJGT, 1,800 tweets (900 positive, 900 negative). No duplicates or empty tweets.
 * **Folds:** 3 seeds (42, 123, 2026) × stratified 5-fold cross-validation = **15 test folds of 360 tweets**. Every tweet is in a test fold once per seed.
-* **Validation:** inside each training part, a stratified 10% validation part (1,296 train / 144 validation / 360 test). Test folds are never used for any choice.
+* **Validation:** inside each training part, a stratified 10% validation part (1,296 train / 144 validation / 360 test). No model is trained or early-stopped on its own test fold; see Section 3.3 of the paper for the overlap in hyperparameter selection.
 * **Fold file:** `data/splits_AJGT.csv` (columns `ID, seed, fold, role`). All models read this file.
 * **Tuning budget:** 4 configurations per model (`config.py`).
   * Classical and ensemble models: inner stratified 5-fold grid search on each training part (macro-F1).
