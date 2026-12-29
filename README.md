@@ -1,4 +1,4 @@
-# Five model families for Arabic tweet sentiment analysis on AJGT
+# Sentiment Analysis of Arabic Tweets on the AJGT Corpus
 
 Code, data splits, per-tweet predictions and analysis scripts for the revised paper
 
