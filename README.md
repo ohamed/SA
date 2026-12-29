@@ -60,7 +60,7 @@ The stopword lists are in `data/stopwords_*.txt`; the negation list is `NEGATION
 | `09_llm.py` | ALLaM-7B and Qwen2.5-7B by prompting, zero-shot and 8-shot (`requirements_llm.txt`) |
 | `00_status.py` | lists the finished runs per model |
 | `notebooks/session_*.ipynb` | the Google Colab sessions used to run the experiments (`*_no_drive` versions for sessions 05-08) |
-| `data/annotation/` | the 150-tweet language-variety sample: `hand_check_150_TD_annotated.xlsx` (D = dialectal, M = MSA) |
+| `data/annotation/` | the 150-tweet language-variety sample: `hand_check_annotated_150-TD` (D = dialectal, M = MSA) |
 | `results/preds/<dataset>/<model>/<variant>/seed*_fold*.csv` | per-tweet test predictions (`ID, y_true, y_pred, score_pos`) of every run, with a `.json` of metrics, time, GPU memory and configuration (**archive only**) |
 | `results/tuning/` | validation results of every tuning configuration (**archive only**) |
 | `results/tables/` | all result tables as CSV, plus `all_tables.xlsx` |
